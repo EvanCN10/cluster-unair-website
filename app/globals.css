@@ -5,63 +5,63 @@
      WARNA — PRIMARY COLOR / PALETTE
      (For Assets or Logos)
   ================================ */
-  --color-purple:        #5b146f;
-  --color-maroon:        #742f4c;
-  --color-red:           #db3233;
-  --color-dark-maroon:   #44152a;
-  --color-violet:        #430e7f;
+  --color-purple: #5b146f;
+  --color-maroon: #742f4c;
+  --color-red: #db3233;
+  --color-dark-maroon: #44152a;
+  --color-violet: #430e7f;
 
   /* ================================
      WARNA — PRIMARY COLOR / PALETTE
      (Main UI)
   ================================ */
-  --color-background:    #4c1414;
-  --color-surface:       #ad5f63;
-  --color-white:         #ffffff;
-  --color-black:         #000000;
-  --color-gold:          #E2B35B;
+  --color-background: #4c1414;
+  --color-surface: #ad5f63;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gold: #e2b35b;
 
   /* ================================
      WARNA TAMBAHAN (untuk teks, border, dll)
   ================================ */
-  --color-muted:         #9e9e9e;
-  --color-primary-text:  #F4CEB7;
-  --color-button-text:   #701632;
-  --color-button1-bg-1:  #FFC107; 
-  --color-button1-bg-2:  #FF9800; 
-  --color-button2-bg-1:  #B22F2F; 
-  --color-button2-bg-2:  #AD5F63; 
-  --color-button3-bg:    #FFB74D; 
+  --color-muted: #9e9e9e;
+  --color-primary-text: #f4ceb7;
+  --color-button-text: #701632;
+  --color-button1-bg-1: #ffc107;
+  --color-button1-bg-2: #ff9800;
+  --color-button2-bg-1: #b22f2f;
+  --color-button2-bg-2: #ad5f63;
+  --color-button3-bg: #ffb74d;
 
   /* ================================
      TYPOGRAPHY — FONT FAMILY
      Berdasarkan Figma: Montserrat, 
      League Spartan, Times New Roman, Poppins
   ================================ */
-  --font-heading:        "Montserrat", sans-serif;
-  --font-spartan:        "League Spartan", sans-serif;
-  --font-serif:          "Times New Roman", serif;
-  --font-body:           "Poppins", sans-serif;
+  --font-heading: "Montserrat", sans-serif;
+  --font-spartan: "League Spartan", sans-serif;
+  --font-serif: "Times New Roman", serif;
+  --font-body: "Poppins", sans-serif;
 
   /* ================================
      FONT SIZE — Berdasarkan hierarchy
      di Figma Typography
   ================================ */
-  --text-h1:   4.25rem;      /* Header 1 */
-  --text-h2-clientNumber:   3.5rem;   /* Header 2 */
+  --text-h1: 4.25rem; /* Header 1 */
+  --text-h2-clientNumber: 3.5rem; /* Header 2 */
   --text-client: 2.75rem;
   --text-visi: 1.5rem;
-  --text-body: 2rem;      /* Body text */
+  --text-body: 2rem; /* Body text */
   --text-sm: 1.25rem;
 
   /* ================================
      BORDER RADIUS
   ================================ */
-  --radius-sm-button:   0.5rem;
-  --radius-documentation:   0.75rem;
+  --radius-sm-button: 0.5rem;
+  --radius-documentation: 0.75rem;
   --radius-learnmore: 1rem;
   --radius-photo: 1.25rem;
-  --radius-lg:   2.5rem;
+  --radius-lg: 2.5rem;
   --radius-full: 9999px;
 
   /* ================================
@@ -69,7 +69,7 @@
      khusus dari Figma yang tidak ada
      di Tailwind default)
   ================================ */
-  --spacing-section: 5rem;   /* jarak antar section */
+  --spacing-section: 5rem; /* jarak antar section */
 }
 
 /* ================================
@@ -83,22 +83,22 @@
     font-family: var(--font-body);
   }
 
-  h1 { 
+  h1 {
     font-family: var(--font-heading);
     font-size: var(--text-h1);
     font-weight: 700;
   }
-  h2 { 
+  h2 {
     font-family: var(--font-heading);
-    font-size: var(--text-h2);
+    font-size: var(--text-h2-clientNumber);
     font-weight: 700;
   }
-  h3 { 
+  h3 {
     font-family: var(--font-heading);
     font-size: var(--text-h3);
     font-weight: 600;
   }
-  h4 { 
+  h4 {
     font-family: var(--font-heading);
     font-size: var(--text-h4);
     font-weight: 600;
