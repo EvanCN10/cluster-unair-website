@@ -29,6 +29,16 @@ export type EventItem = {
   photo: string
 }
 
+// DATA EVENT ACTIVITY (for EventActivitiesSection)
+export type EventActivity = {
+  id: number
+  title: string
+  description: string
+  location: string
+  images: string[]
+  imagePosition: "left" | "right"
+}
+
 // DATA PRODUK
 export type ProductItem = {
   id: number
