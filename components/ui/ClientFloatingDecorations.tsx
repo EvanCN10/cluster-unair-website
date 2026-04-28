@@ -5,6 +5,11 @@ import { MotionConfig, motion } from "framer-motion";
 
 const FLOAT_DURATION = 5.2;
 
+// Intro animation (first time user sees the floating UI)
+const INTRO_SCALE_FROM = 0.92;
+const INTRO_DURATION = 1.15;
+const INTRO_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const floatY = (distance: number, delay = 0) => ({
   initial: { y: 0 },
   animate: { y: [0, -distance, 0] },
@@ -19,21 +24,29 @@ const floatY = (distance: number, delay = 0) => ({
 const ClientFloatingDecorations = () => {
   return (
     <MotionConfig reducedMotion="never">
-      <motion.img
-        {...floatY(10, 0)}
-        src="/images/pages/main/graph-bullet.svg"
-        alt=""
-        style={{ willChange: "transform" }}
-        className="-left-4 top-[500.65px] absolute pointer-events-none"
-      />
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        initial={{ scale: INTRO_SCALE_FROM, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: INTRO_DURATION, ease: INTRO_EASE }}
+      >
+        <motion.img
+          {...floatY(10, 0)}
+          src="/images/pages/main/graph-bullet.svg"
+          alt=""
+          style={{ willChange: "transform" }}
+          className="hidden xl:block -left-4 top-[580.65px] absolute"
+        />
 
-      <motion.img
-        {...floatY(14, 0.4)}
-        src="/images/pages/main/pie-chart-visi.svg"
-        alt=""
-        style={{ willChange: "transform" }}
-        className="w-40 h-40 left-[1145.22px] -top-26 absolute origin-top-left pointer-events-none"
-      />
+        <motion.img
+          {...floatY(14, 0.4)}
+          src="/images/pages/main/pie-chart-visi.svg"
+          alt=""
+          style={{ willChange: "transform" }}
+          className="hidden xl:block w-40 h-40 right-14 -top-4 absolute origin-top-left"
+        />
+      </motion.div>
     </MotionConfig>
   );
 };

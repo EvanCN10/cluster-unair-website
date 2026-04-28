@@ -77,10 +77,16 @@
    Diaplikasikan ke seluruh website
 ================================ */
 @layer base {
+  html {
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-white);
     font-family: var(--font-body);
+    overflow-x: hidden;
   }
 
   h1 {

@@ -1,6 +1,8 @@
 import React from "react";
 import { Mail, MapPin } from "lucide-react";
 import { ButtonLink } from "../ui/Button";
+import Link from "next/link";
+import FooterQuickLinks from "./FooterQuickLinks";
 
 const Footer = () => {
   return (
@@ -41,26 +43,54 @@ const Footer = () => {
             </div>
           </div>
           <div className="self-stretch inline-flex flex-wrap justify-center sm:justify-start items-center gap-3.5">
-            <img
-              src="/icons/tiktok.svg"
-              alt="TikTok"
-              className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-            />
-            <img
-              src="/icons/twitter.svg"
-              alt="Twitter"
-              className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-            />
-            <img
-              src="/icons/linked-in.svg"
-              alt="LinkedIn"
-              className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-            />
-            <img
-              src="/icons/instagram.svg"
-              alt="Instagram"
-              className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-            />
+            <Link
+              href="https://www.tiktok.com/@clusterunair?is_from_webapp=1&sender_device=pc"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cursor-pointer"
+            >
+              <img
+                src="/icons/tiktok.svg"
+                alt="TikTok"
+                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
+              />
+            </Link>
+            <Link
+              href="https://x.com/Clusterunair"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cursor-pointer"
+            >
+              <img
+                src="/icons/twitter.svg"
+                alt="Twitter"
+                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
+              />
+            </Link>
+            <Link
+              href="https://www.linkedin.com/company/cluster-universitas-airlangga/"
+              rel="noopener noreferrer"
+              target="_blank"
+              className="cursor-pointer"
+            >
+              <img
+                src="/icons/linked-in.svg"
+                alt="LinkedIn"
+                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
+              />
+            </Link>
+            <Link
+              href="https://www.instagram.com/clusterunair?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              rel="noopener noreferrer"
+              target="_blank"
+              className="cursor-pointer"
+            >
+              <img
+                src="/icons/instagram.svg"
+                alt="Instagram"
+                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
+              />
+            </Link>
           </div>
         </div>
         <div className="w-full self-stretch inline-flex flex-col justify-start items-center gap-7 sm:items-start xl:w-48">
@@ -69,33 +99,7 @@ const Footer = () => {
               Quick Links
             </div>
           </div>
-          <div className="self-stretch flex flex-col justify-start items-start gap-5">
-            <div className="self-stretch flex flex-col justify-start items-start">
-              <div className="self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-[16.93px] font-['Inter'] transition-colors hover:text-white cursor-pointer">
-                About Us
-              </div>
-            </div>
-            <div className="self-stretch flex flex-col justify-start items-start">
-              <div className="self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer">
-                Our Services
-              </div>
-            </div>
-            <div className="self-stretch flex flex-col justify-start items-start">
-              <div className="self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer">
-                Products
-              </div>
-            </div>
-            <div className="self-stretch flex flex-col justify-start items-start">
-              <div className="self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer">
-                Events
-              </div>
-            </div>
-            <div className="self-stretch flex flex-col justify-start items-start">
-              <div className="self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer">
-                Contact Us
-              </div>
-            </div>
-          </div>
+          <FooterQuickLinks />
         </div>
         <div className="w-full self-stretch inline-flex flex-col justify-start items-center gap-7 sm:items-start xl:w-72">
           <div className="self-stretch flex flex-col justify-start items-start">
@@ -105,9 +109,15 @@ const Footer = () => {
           </div>
           <div className="self-stretch flex flex-col justify-start items-start gap-6">
             <div className="self-stretch flex items-start gap-4 xl:h-36 xl:relative xl:block">
-              <div className="w-9 h-9 bg-rose-500/10 rounded-[10px] inline-flex justify-center items-center shrink-0 xl:left-0 xl:top-0 xl:absolute">
+              <a
+                href="https://share.google/FNVmiALrx7Dbdqr0H"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions"
+                className="w-9 h-9 bg-rose-500/10 rounded-[10px] inline-flex justify-center items-center shrink-0 xl:left-0 xl:top-0 xl:absolute"
+              >
                 <MapPin className="w-4.5 h-4.5 text-[#DB3233]" />
-              </div>
+              </a>
               <div className="inline-flex flex-1 flex-col justify-start items-start gap-1 xl:pr-[1.53px] xl:left-[54.17px] xl:top-[-1.13px] xl:absolute">
                 <div className="w-full xl:w-32 h-6 justify-center text-white text-base font-medium font-['Inter'] leading-6">
                   Headquarters
@@ -119,16 +129,27 @@ const Footer = () => {
               </div>
             </div>
             <div className="self-stretch flex items-start gap-4 xl:h-14 xl:relative xl:block">
-              <div className="w-9 h-9 bg-rose-500/10 rounded-lg inline-flex justify-center items-center shrink-0 xl:left-0 xl:top-0 xl:absolute">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=clusterhimasta@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Compose email"
+                className="w-9 h-9 bg-rose-500/10 rounded-lg inline-flex justify-center items-center shrink-0 xl:left-0 xl:top-0 xl:absolute"
+              >
                 <Mail className="w-4.5 h-4.5 text-[#DB3233]" />
-              </div>
+              </a>
               <div className="inline-flex flex-1 flex-col justify-start items-start gap-1 xl:left-[54.17px] xl:top-[-1.13px] xl:absolute">
                 <div className="w-full xl:w-16 h-6 justify-center text-white text-base font-medium font-['Inter'] leading-6">
                   Email Us
                 </div>
-                <div className="w-full xl:w-60 h-6 justify-center text-gray-400 text-base font-normal font-['Inter'] leading-6">
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=clusterhimasta@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full xl:w-60 h-6 justify-center text-gray-400 text-base font-normal font-['Inter'] leading-6 cursor-pointer"
+                >
                   clusterhimasta@gmail.com
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -145,7 +166,12 @@ const Footer = () => {
               src="/background/location-map.png"
               alt="Location map"
             />
-            <ButtonLink href="https://share.google/FNVmiALrx7Dbdqr0H" target="_blank" rel="noopener noreferrer" className="w-full sm:w-60 p-3.5 rounded-md bg-[#DB3233] hover:bg-[#af1616] text-base font-bold font-['Inter']">
+            <ButtonLink
+              href="https://share.google/FNVmiALrx7Dbdqr0H"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-60 p-3.5 rounded-md bg-[#DB3233] hover:bg-[#af1616] text-base font-bold font-['Inter']"
+            >
               Get Directions
             </ButtonLink>
           </div>
