@@ -5,18 +5,13 @@ import mainBg from "@/public/background/main-bg.png";
 import ClientsSection from "@/components/sections/main/ClientsSection";
 import VisiMisiSection from "@/components/sections/main/VisiMisiSection";
 import TeamsSection from "@/components/sections/main/TeamsSection";
+import ScrollSection from "@/components/ui/ScrollSection";
 
 const Home = () => {
   return (
-    <div
-      className="relative w-full overflow-x-hidden"
-      style={{
-        height: "calc(min(100vw, 1440px) * 3191.04 / 1440)",
-        minHeight: 960,
-      }}
-    >
+    <div className="relative w-full min-h-[960px]">
       {/* Background Image */}
-      <div className="absolute inset-0 -z-10 overflow-hidden h-[3191.04]">
+      <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
           src={mainBg}
           alt="main-background"
@@ -30,18 +25,21 @@ const Home = () => {
       </div>
 
       {/* Hero Section */}
-      <div className="relative z-10 flex justify-center">
+      <ScrollSection className="relative z-10 flex justify-center">
         <HeroSection />
-      </div>
-      <div className="relative z-10 flex justify-center">
+      </ScrollSection>
+
+      <ScrollSection className="relative z-10 flex justify-center">
         <ClientsSection />
-      </div>
-      <div className="relative z-10 flex justify-center">
+      </ScrollSection>
+
+      <ScrollSection className="relative z-10 flex justify-center">
         <VisiMisiSection />
-      </div>
-      <div className="relative z-10 flex justify-center">
+      </ScrollSection>
+
+      <ScrollSection className="relative z-10 flex justify-center">
         <TeamsSection />
-      </div>
+      </ScrollSection>
     </div>
   );
 };

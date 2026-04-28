@@ -1,18 +1,59 @@
 import React from "react";
+import LightboxImage from "@/components/ui/LightboxImage";
 
 const MisiDesignSlide = () => {
   return (
-    <div className="absolute inset-0 flex items-center justify-center">
-      <div className="w-[1023px] h-96 relative rounded-3xl">
-    <div className="w-72 left-[727px] top-[303px] absolute justify-start text-white text-xl font-normal font-['Poppins']">Melakukan pemasaran yang baik guna menjangkau target pasar yang lebih banyak.</div>
-    <div className="w-72 left-0 top-[306px] absolute justify-start text-white text-xl font-normal font-['Poppins']">Memahami beragam kebutuhan pelanggan agar memberikan pelayanan yang tepat dan berkualitas.</div>
-    <div className="w-72 left-[357px] top-[303px] absolute justify-start text-white text-xl font-normal font-['Poppins']">Mengembangkan sdm yang kompeten dan lingkungan internal yang baik.</div>
-    <div className="left-[514px] top-[53px] absolute justify-center text-color-grey-100 text-5xl font-semibold font-['League_Spartan']">isi</div>
-    <div className="left-[421px] top-[7] absolute justify-center text-white text-8xl font-bold font-['Script_MT_Bold']">M</div>
-    <img className="w-52 h-36 left-[41px] top-[136px] absolute rounded-3xl" src="/images/pages/main/misi-photo-1.png" />
-    <img className="w-52 h-36 left-[387px] top-[136px] absolute rounded-3xl" src="/images/pages/main/misi-photo-2.png" />
-    <img className="w-52 h-36 left-[744px] top-[136px] absolute rounded-3xl" src="/images/pages/main/misi-photo-3.png" />
-</div>
+    <div className="w-full h-full">
+      <div className="w-full px-6 py-8 sm:px-10 sm:py-10 xl:px-16 xl:py-12">
+        <div className="w-full flex flex-col items-center">
+          <div className="inline-flex items-baseline text-center">
+            <div className="text-white font-bold font-['Script_MT_Bold'] leading-none text-7xl sm:text-8xl xl:text-8xl">
+              M
+            </div>
+            <div className="ml-2 text-color-grey-100 font-semibold font-spartan leading-none text-3xl sm:text-4xl xl:text-5xl">
+              isi
+            </div>
+          </div>
+
+          <div className="mt-6 sm:mt-8 w-full grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 xl:gap-10 items-start">
+            <div className="flex flex-col items-center text-center">
+              <LightboxImage
+                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                src="/images/pages/main/misi-photo-1.png"
+                alt=""
+              />
+              <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
+                Memahami beragam kebutuhan pelanggan agar memberikan pelayanan
+                yang tepat dan berkualitas.
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center text-center">
+              <LightboxImage
+                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                src="/images/pages/main/misi-photo-2.png"
+                alt=""
+              />
+              <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
+                Mengembangkan sdm yang kompeten dan lingkungan internal yang
+                baik.
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center text-center col-span-2 xl:col-span-1">
+              <LightboxImage
+                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                src="/images/pages/main/misi-photo-3.png"
+                alt=""
+              />
+              <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
+                Melakukan pemasaran yang baik guna menjangkau target pasar yang
+                lebih banyak.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
