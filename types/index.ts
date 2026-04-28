@@ -19,6 +19,20 @@ export type ServiceItem = {
   photo: string
 }
 
+// DATA TESTIMONIAL
+export type TestimonialItem = {
+  id: number
+  quote: string
+  name: string
+}
+
+// DATA FAQ
+export type FAQItem = {
+  id: number
+  question: string
+  answer: string
+}
+
 // DATA EVENT
 export type EventItem = {
   id: number
