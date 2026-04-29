@@ -20,6 +20,15 @@ const FooterQuickLinks = () => {
     router.push("/");
   };
 
+  const onSameRouteScrollTop =
+    (targetPath: string): React.MouseEventHandler<HTMLAnchorElement> =>
+    (event) => {
+      if (pathname === targetPath) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
   return (
     <div className="self-stretch flex flex-col justify-start items-start gap-5">
       <Link
@@ -32,6 +41,7 @@ const FooterQuickLinks = () => {
 
       <Link
         href="/ourservices"
+        onClick={onSameRouteScrollTop("/ourservices")}
         className="block self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer"
       >
         Our Services
@@ -39,6 +49,7 @@ const FooterQuickLinks = () => {
 
       <Link
         href="/products"
+        onClick={onSameRouteScrollTop("/products")}
         className="block self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer"
       >
         Products
@@ -46,6 +57,7 @@ const FooterQuickLinks = () => {
 
       <Link
         href="/events"
+        onClick={onSameRouteScrollTop("/events")}
         className="block self-stretch justify-center text-center sm:text-left text-gray-400 text-base font-normal font-['Inter'] transition-colors hover:text-white cursor-pointer"
       >
         Events

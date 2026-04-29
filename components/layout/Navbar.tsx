@@ -101,6 +101,18 @@ const Navbar = () => {
     }
   };
 
+  const onSameRouteScrollTop = useCallback(
+    (targetPath: string): React.MouseEventHandler<HTMLAnchorElement> =>
+      (event) => {
+        closeAllMenus();
+        if (pathname === targetPath) {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      },
+    [closeAllMenus, pathname],
+  );
+
   return (
     <div className="w-full flex justify-center">
       <div className="w-[min(1400px,calc(100%-2rem))] h-18 bg-red-950/30 rounded-[1567.88px] outline-[1.57px] outline-offset-[-1.57px] outline-white/10 flex items-center justify-between fixed mt-4 z-50 backdrop-blur-sm gap-8 px-4 xl:px-5">
@@ -167,7 +179,7 @@ const Navbar = () => {
                 <label htmlFor="our-services-toggle" className="block">
                   <Link
                     href="/ourservices"
-                    onClick={closeAllMenus}
+                    onClick={onSameRouteScrollTop("/ourservices")}
                     className="block px-4 py-2 text-white text-xl font-bold font-['Poppins'] hover:bg-white/5 transition-colors duration-200"
                   >
                     Analisis Data
@@ -176,7 +188,7 @@ const Navbar = () => {
                 <label htmlFor="our-services-toggle" className="block">
                   <Link
                     href="/ourservices"
-                    onClick={closeAllMenus}
+                    onClick={onSameRouteScrollTop("/ourservices")}
                     className="block px-4 py-2 text-white text-xl font-bold font-['Poppins'] hover:bg-white/5 transition-colors duration-200"
                   >
                     Konsultasi
@@ -185,7 +197,7 @@ const Navbar = () => {
                 <label htmlFor="our-services-toggle" className="block">
                   <Link
                     href="/ourservices"
-                    onClick={closeAllMenus}
+                    onClick={onSameRouteScrollTop("/ourservices")}
                     className="block px-4 py-2 text-white text-xl font-bold font-['Poppins'] hover:bg-white/5 transition-colors duration-200"
                   >
                     Survei
@@ -199,7 +211,7 @@ const Navbar = () => {
             >
               <Link
                 href="/products"
-                onClick={closeAllMenus}
+                onClick={onSameRouteScrollTop("/products")}
                 className="self-stretch h-9 inline-flex items-center justify-center text-center text-white text-xl xl:text-2xl font-bold font-['Poppins'] leading-none cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[3px] after:w-full after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-200 after:ease-out hover:after:scale-x-100"
               >
                 Products
@@ -212,7 +224,7 @@ const Navbar = () => {
             >
               <Link
                 href="/events"
-                onClick={closeAllMenus}
+                onClick={onSameRouteScrollTop("/events")}
                 className="self-stretch h-9 inline-flex items-center justify-center text-center text-white text-xl xl:text-2xl font-bold font-['Poppins'] leading-none cursor-pointer whitespace-nowrap relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[3px] after:w-full after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-200 after:ease-out hover:after:scale-x-100"
               >
                 Events
@@ -322,21 +334,21 @@ const Navbar = () => {
                     <div className="pl-4 flex flex-col gap-2">
                       <Link
                         href="/ourservices"
-                        onClick={closeAllMenus}
+                        onClick={onSameRouteScrollTop("/ourservices")}
                         className="text-white/90 text-xl font-bold font-['Poppins']"
                       >
                         Analisis Data
                       </Link>
                       <Link
                         href="/ourservices"
-                        onClick={closeAllMenus}
+                        onClick={onSameRouteScrollTop("/ourservices")}
                         className="text-white/90 text-xl font-bold font-['Poppins']"
                       >
                         Konsultasi
                       </Link>
                       <Link
                         href="/ourservices"
-                        onClick={closeAllMenus}
+                        onClick={onSameRouteScrollTop("/ourservices")}
                         className="text-white/90 text-xl font-bold font-['Poppins']"
                       >
                         Survei
@@ -346,14 +358,14 @@ const Navbar = () => {
 
                   <Link
                     href="/products"
-                    onClick={closeAllMenus}
+                    onClick={onSameRouteScrollTop("/products")}
                     className="text-white text-2xl font-bold font-['Poppins']"
                   >
                     Products
                   </Link>
                   <Link
                     href="/events"
-                    onClick={closeAllMenus}
+                    onClick={onSameRouteScrollTop("/events")}
                     className="text-white text-2xl font-bold font-['Poppins']"
                   >
                     Events

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const EventHero = () => {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-background">
+    <section className="relative w-full min-h-screen flex items-start xl:items-center justify-center overflow-hidden bg-background py-24 sm:py-28 md:py-32 xl:py-0">
       {/* Background image with multiply blend */}
       <Image
         src="/images/pages/event/hero-event.png"
@@ -13,26 +13,24 @@ const EventHero = () => {
       />
 
       {/* Content */}
-      <div className="relative z-10 w-full max-w-[900px] px-5 flex flex-col items-center gap-6 text-center">
+      <div className="relative z-10 w-full max-w-[900px] px-4 sm:px-5 flex flex-col items-center gap-4 sm:gap-6 text-center">
         {/* Title */}
-        <h1
-          className="text-orange-200 text-6xl font-bold font-heading uppercase leading-[61.60px] tracking-wide [text-shadow:_0px_4px_4px_rgb(0_0_0_/_0.25)]"
-        >
+        <h1 className="text-orange-200 font-bold font-heading uppercase tracking-wide [text-shadow:_0px_4px_4px_rgb(0_0_0_/_0.25)] leading-[1.05] text-4xl sm:text-5xl md:text-6xl xl:text-6xl xl:leading-[61.60px]">
           Cluster Innovation
           <br />
           Forum 2026
         </h1>
 
         {/* Subtitle */}
-        <p className="opacity-90 text-white text-lg font-normal font-spartan leading-7">
+        <p className="opacity-90 text-white font-normal font-spartan leading-6 sm:leading-7 text-sm sm:text-lg">
           Bergabunglah dalam rangkaian acara inovatif kami untuk mengeksplorasi
           potensi data, memperluas
-          <br />
+          <br className="hidden sm:block" />
           jaringan profesional, dan menemukan wawasan strategis terbaru.
         </p>
 
         {/* Date badge */}
-        <div className="py-6">
+        <div className="py-4 sm:py-6">
           <div className="px-6 py-3.5 bg-amber-300/5 rounded-md outline outline-1 outline-offset-[-1px] outline-amber-700 backdrop-blur-[2px] flex items-center gap-3">
             {/* Calendar icon */}
             <svg
@@ -80,7 +78,7 @@ const EventHero = () => {
               />
             </svg>
 
-            <span className="text-orange-100 text-base font-normal font-spartan">
+            <span className="text-orange-100 text-sm sm:text-base font-normal font-spartan">
               Date: COMING SOON
             </span>
           </div>

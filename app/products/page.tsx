@@ -4,10 +4,11 @@ import mainBg from "@/public/background/main-bg.png";
 import ProductHero from "@/components/sections/products/ProductHero";
 import LimitedOfferSection from "@/components/sections/products/LimitedOfferSection";
 import ProductPortfolioSection from "@/components/sections/products/ProductPortfolioSection";
+import ScrollSection from "@/components/ui/ScrollSection";
 
 export default function Products() {
   return (
-    <main className="relative w-full overflow-x-hidden min-h-screen">
+    <main className="relative w-full min-h-screen">
       {/* Background Image */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
@@ -22,15 +23,17 @@ export default function Products() {
         />
       </div>
 
-      <div className="relative z-10 flex justify-center">
+      <ScrollSection className="relative z-10 flex justify-center">
         <ProductHero />
-      </div>
-      <div className="relative z-10 flex justify-center">
+      </ScrollSection>
+
+      <ScrollSection className="relative z-10 flex justify-center">
         <LimitedOfferSection />
-      </div>
-      <div className="relative z-10 flex justify-center">
+      </ScrollSection>
+
+      <ScrollSection className="relative z-10 flex justify-center">
         <ProductPortfolioSection />
-      </div>
+      </ScrollSection>
     </main>
   );
 }
