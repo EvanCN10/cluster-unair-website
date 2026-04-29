@@ -2,11 +2,17 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { EVENT_ACTIVITIES } from "@/constants/events";
 import type { EventActivity } from "@/types";
 
 // Each activity has 1 real photo + 1 coming-soon slot
 const TOTAL_SLOTS = 2;
+
+// Match HeroFloatingDecorations floating style
+const ICON_FLOAT_DURATION = 4.2;
+const ICON_FLOAT_DISTANCE = 14;
+const ICON_FLOAT_DISTANCE_2 = 20;
 
 // ── Location pin icon ──────────────────────────────────────────
 const LocationIcon = () => (
@@ -87,7 +93,7 @@ const ActivityImage = ({
   const isLast = currentIndex === TOTAL_SLOTS - 1;
 
   return (
-    <div className="relative w-96 shrink-0 self-stretch rounded-photo overflow-hidden shadow-[0px_0px_4px_0px_rgba(0,0,0,0.50)]">
+    <div className="relative w-full max-w-96 shrink-0 rounded-photo overflow-hidden shadow-[0px_0px_4px_0px_rgba(0,0,0,0.50)] aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] xl:w-96 xl:self-stretch xl:aspect-auto">
       {currentIndex === 0 ? (
         <Image
           src={activity.images[0]}
@@ -128,8 +134,8 @@ const ActivityCard = ({
   onNext,
 }: ActivityCardProps) => {
   const textContent = (
-    <div className="flex-1 max-w-150 flex flex-col items-start gap-4">
-      <h2 className="text-orange-200 text-6xl font-bold font-heading uppercase leading-15">
+    <div className="w-full flex-1 flex flex-col items-center text-center gap-4 xl:w-auto xl:max-w-150 xl:items-start xl:text-left">
+      <h2 className="text-orange-200 font-bold font-heading uppercase leading-[1.05] text-4xl sm:text-5xl md:text-6xl xl:text-6xl xl:leading-15">
         {activity.title.split("\n").map((line, i, arr) => (
           <span key={i}>
             {line}
@@ -139,14 +145,14 @@ const ActivityCard = ({
       </h2>
 
       <div className="pb-2">
-        <p className="text-white/90 text-xl font-normal font-spartan leading-6 [text-shadow:0px_0px_5px_rgb(0_0_0/0.25)] whitespace-pre-line">
+        <p className="text-white/90 font-normal font-spartan [text-shadow:0px_0px_5px_rgb(0_0_0/0.25)] whitespace-pre-line text-sm sm:text-base md:text-lg xl:text-xl leading-5 sm:leading-6">
           {activity.description}
         </p>
       </div>
 
-      <div className="h-12 px-6 py-3.5 bg-amber-300/5 rounded-md outline-1 -outline-offset-1 outline-white backdrop-blur-[2px] inline-flex items-center gap-3">
+      <div className="px-4 py-3 bg-amber-300/5 rounded-md outline-1 -outline-offset-1 outline-white backdrop-blur-[2px] inline-flex items-center justify-center gap-3 xl:h-12 xl:px-6 xl:py-3.5">
         <LocationIcon />
-        <span className="text-orange-100 text-base font-semibold font-spartan">
+        <span className="text-orange-100 text-[18px] sm:text-sm font-semibold font-spartan pt-1">
           {activity.location}
         </span>
       </div>
@@ -157,7 +163,7 @@ const ActivityCard = ({
         rel="noopener noreferrer"
         className="px-4 py-2 bg-linear-to-t from-[#ad5f63] to-button2-bg-1 rounded-[10px] outline-2 outline-white inline-flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-[0px_4px_16px_rgba(255,255,255,0.2)] hover:brightness-110 active:scale-95"
       >
-        <span className="text-white text-xl font-bold font-body">
+        <span className="text-white font-bold font-body text-base sm:text-lg xl:text-xl">
           COMING SOON
         </span>
       </a>
@@ -174,7 +180,7 @@ const ActivityCard = ({
   );
 
   return (
-    <div className="self-stretch flex items-stretch justify-between gap-12">
+    <div className="self-stretch flex flex-col items-center gap-8 xl:flex-row xl:items-stretch xl:justify-between xl:gap-12">
       {activity.imagePosition === "right" ? (
         <>
           {textContent}
@@ -193,56 +199,118 @@ const ActivityCard = ({
 // ── Main section ───────────────────────────────────────────────
 const EventActivitiesSection = () => {
   const [indices, setIndices] = useState<number[]>(
-    EVENT_ACTIVITIES.map(() => 0)
+    EVENT_ACTIVITIES.map(() => 0),
   );
+  const shouldReduceMotion = useReducedMotion();
+
+  const floatYProps = (distance: number, duration: number) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { y: 0 },
+          animate: { y: [0, -distance, 0] },
+          transition: {
+            duration,
+            repeat: Infinity,
+            ease: "easeInOut" as const,
+          },
+        };
+
+  const getEnterX = (activityId: number) => {
+    // 1: WOD => left -> right
+    // 2: Visit Company => right -> left
+    // 3: Studi Banding => left -> right
+    return activityId === 2 ? 64 : -64;
+  };
+
+  const cardVariants = {
+    hidden: (enterX: number) => ({ opacity: 0, x: enterX, y: 10 }),
+    visible: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      transition: {
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  } as const;
 
   const handlePrev = (i: number) =>
     setIndices((prev) =>
-      prev.map((v, idx) => (idx === i ? Math.max(0, v - 1) : v))
+      prev.map((v, idx) => (idx === i ? Math.max(0, v - 1) : v)),
     );
 
   const handleNext = (i: number) =>
     setIndices((prev) =>
-      prev.map((v, idx) => (idx === i ? Math.min(TOTAL_SLOTS - 1, v + 1) : v))
+      prev.map((v, idx) => (idx === i ? Math.min(TOTAL_SLOTS - 1, v + 1) : v)),
     );
 
   return (
-    <section className="relative w-full overflow-hidden pt-35">
+    <section className="relative w-full overflow-hidden pt-24 sm:pt-28 md:pt-32 xl:pt-35">
       {/* Sigma — top left */}
-      <div className="absolute left-25 top-17.5 opacity-50 -rotate-10 pointer-events-none select-none">
+      <motion.div
+        {...floatYProps(ICON_FLOAT_DISTANCE, ICON_FLOAT_DURATION)}
+        style={{ willChange: "transform" }}
+        className="hidden lg:block absolute left-25 top-17.5 opacity-50 -rotate-10 pointer-events-none select-none"
+      >
         <Image src="/icons/Sigma.svg" alt="" width={80} height={80} />
-      </div>
+      </motion.div>
       {/* Table — right, mid-upper */}
-      <div className="absolute right-25 top-140.5 opacity-50 rotate-0 pointer-events-none select-none">
+      <motion.div
+        {...floatYProps(ICON_FLOAT_DISTANCE_2, ICON_FLOAT_DURATION)}
+        style={{ willChange: "transform" }}
+        className="hidden lg:block absolute right-25 top-140.5 opacity-50 rotate-0 pointer-events-none select-none"
+      >
         <Image src="/icons/Table.svg" alt="" width={80} height={80} />
-      </div>
+      </motion.div>
       {/* Histogram — left, mid-lower */}
-      <div className="absolute left-25 top-275 opacity-50 rotate-0 pointer-events-none select-none">
+      <motion.div
+        {...floatYProps(ICON_FLOAT_DISTANCE_2, ICON_FLOAT_DURATION)}
+        style={{ willChange: "transform" }}
+        className="hidden lg:block absolute left-25 top-275 opacity-50 rotate-0 pointer-events-none select-none"
+      >
         <Image src="/icons/histogram2.svg" alt="" width={120} height={120} />
-      </div>
+      </motion.div>
       {/* Pie chart — bottom right */}
-      <div className="absolute right-35 bottom-0 opacity-50 rotate-10 pointer-events-none select-none">
+      <motion.div
+        {...floatYProps(ICON_FLOAT_DISTANCE, ICON_FLOAT_DURATION)}
+        style={{ willChange: "transform" }}
+        className="hidden lg:block absolute right-35 bottom-0 opacity-50 rotate-10 pointer-events-none select-none"
+      >
         <Image src="/icons/pie-chart.svg" alt="" width={110} height={110} />
-      </div>
+      </motion.div>
 
-      <div className="relative w-full max-w-300 mx-auto px-10 flex flex-col items-start gap-0">
+      <div className="relative w-full mx-auto px-4 sm:px-6 md:px-10 flex flex-col items-center gap-0 xl:max-w-300 xl:px-10 xl:items-start">
         {EVENT_ACTIVITIES.map((activity, i) => (
           <div key={activity.id} className="w-full flex flex-col">
-            <ActivityCard
-              activity={activity}
-              currentIndex={indices[i]}
-              onPrev={() => handlePrev(i)}
-              onNext={() => handleNext(i)}
-            />
-            <div className={`w-full flex justify-center ${
-              i === EVENT_ACTIVITIES.length - 1 ? "pt-26.25" : "py-26.25"
-            }`}>
+            <motion.div
+              initial={shouldReduceMotion ? false : "hidden"}
+              whileInView={shouldReduceMotion ? undefined : "visible"}
+              viewport={{ once: false, amount: 0.25 }}
+              variants={cardVariants}
+              custom={getEnterX(activity.id)}
+            >
+              <ActivityCard
+                activity={activity}
+                currentIndex={indices[i]}
+                onPrev={() => handlePrev(i)}
+                onNext={() => handleNext(i)}
+              />
+            </motion.div>
+            <div
+              className={`w-full flex justify-center ${
+                i === EVENT_ACTIVITIES.length - 1
+                  ? "pt-12 sm:pt-16 xl:pt-26.25"
+                  : "py-12 sm:py-16 xl:py-26.25"
+              }`}
+            >
               <Image
                 src="/icons/starline.svg"
                 alt=""
                 width={1064}
                 height={4}
-                className="w-full max-w-266 opacity-60"
+                className="w-full opacity-60 xl:max-w-266"
               />
             </div>
           </div>
