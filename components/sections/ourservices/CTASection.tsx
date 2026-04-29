@@ -54,7 +54,7 @@ const CTASection = () => {
 
         {/* Contact Us button */}
         <Link
-          href="https://wa.me/6282257494521"
+          href="https://api.whatsapp.com/message/JETFKOMUOV7ON1?autoload=1&app_absent=0"
           target="_blank"
           rel="noopener noreferrer"
           className="w-72 h-14 px-7 py-3.5 bg-pink-950 rounded-2xl shadow-[0px_0px_22.5px_0px_rgba(156,55,73,1.00)] outline-[3px] -outline-offset-[3px] outline-white flex items-center justify-center gap-3.5 transition-all duration-200 hover:bg-rose-800 hover:shadow-[0px_0px_40px_0px_rgba(220,38,90,0.80)] hover:scale-105 hover:-outline-offset-[3px] hover:outline-rose-300 active:scale-95"

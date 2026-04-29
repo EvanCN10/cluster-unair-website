@@ -2,62 +2,61 @@ import Image from "next/image";
 
 const OurServicesHero = () => {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Layer 1 (z-10): Glow circles (CahayaSetiapOrangDalamTim) */}
-      <div className="absolute inset-0 pointer-events-none z-10">
-        <div className="absolute bottom-[10%] left-[7%]  w-32 h-32 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[12%] left-[17%] w-32 h-40 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[15%] left-[26%] w-32 h-32 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[18%] left-[35%] w-32 h-32 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[17%] left-[46%] w-36 h-48 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[17%] left-[58%] w-28 h-32 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[15%] left-[69%] w-28 h-32 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[14%] left-[80%] w-28 h-32 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-[12%] left-[89%] w-28 h-32 bg-white rounded-full blur-3xl" />
-      </div>
+    <section className="relative w-full min-h-screen flex flex-col overflow-hidden">
+      {/* Radial vignette gradient */}
+      <div
+        className="absolute inset-0 pointer-events-none z-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 140% 90% at 50% 40%, rgba(53,23,41,0) 0%, rgba(53,23,41,0.95) 85%)",
+        }}
+      />
 
-      {/* Layer 1.5 (z-[15]): Rectangle — terkunci di bawah FotoTim, mengisi lebar penuh browser */}
-
-      {/* Layer 2 (z-20): FotoTim + Rectangle — same container, Rectangle rendered first (under photo) */}
-      <div className="absolute inset-0 z-20">
-        {/* Rectangle — di dalam container FotoTim, di bawah Image dalam DOM → terkunci dengan FotoTim */}
-        <div className="absolute bottom-0 left-0 w-full h-11 bg-linear-to-b from-orange-200/30 to-pink-900/0 pointer-events-none" />
-        <Image
-          src="/images/pages/ourservices/hero-team.png"
-          alt="Cluster team"
-          fill
-          className="object-cover object-bottom mix-blend-multiply"
-          priority
-        />
-      </div>
-
-      {/* Layer 3 (z-30): Text content — shifted up so it doesn't overlap team faces */}
-      <div className="relative z-30 w-full max-w-[900px] px-5 flex flex-col items-center gap-5 text-center mb-[30vh]">
-        <h1 className="w-full text-center text-orange-200 text-4xl sm:text-5xl md:text-6xl font-bold font-heading uppercase leading-[1.1] md:leading-[61.60px] tracking-wide [text-shadow:_0px_4px_5px_rgb(0_0_0_/_0.50)]">
+      {/* Text content block */}
+      <div className="relative z-10 w-full max-w-225 mx-auto px-5 flex flex-col items-center gap-5 text-center pt-32.5 pb-8">
+        <h1 className="w-full text-center text-primary-text text-4xl sm:text-5xl md:text-[64px] font-bold font-heading uppercase leading-[1.1] md:leading-[61.60px] tracking-[1px] [text-shadow:0px_4px_5px_rgb(0_0_0/0.50)]">
           Your Trusted Partner
           <br />
           in Data Specialist
         </h1>
 
-        <p className="opacity-90 text-white text-lg sm:text-xl md:text-2xl font-semibold font-spartan leading-7 [text-shadow:_0px_4px_5px_rgb(0_0_0_/_0.50)] max-w-[800px]">
+        <p className="opacity-90 text-white text-lg sm:text-xl md:text-2xl font-semibold font-spartan leading-7 [text-shadow:0px_4px_5px_rgb(0_0_0/0.50)] max-w-200">
           Pendamping ahli statistik untuk riset akademik dan kebutuhan bisnis
           anda.
         </p>
 
-        <div className="pb-6 pt-2">
+        <div className="pb-4 pt-2">
           <a
             href="#our-services"
-            className="px-10 sm:px-14 py-4 sm:py-5 bg-gradient-to-b from-yellow-400 to-amber-500 rounded-2xl shadow-[0px_4px_20px_0px_rgba(255,152,0,0.30)] outline outline-4 outline-offset-[-4px] outline-red-900 flex justify-center items-center cursor-pointer hover:opacity-90 transition-opacity duration-200"
+            className="px-15 py-5 bg-linear-to-b from-button1-bg-1 to-button1-bg-2 rounded-[15px] shadow-[0px_4px_10px_rgba(255,152,0,0.30)] outline-4 -outline-offset-4 outline-red-900 flex justify-center items-center cursor-pointer hover:opacity-90 transition-opacity duration-200"
           >
-            <span className="text-rose-900 text-base sm:text-xl font-bold font-body uppercase tracking-wide">
+            <span className="text-button-text text-xl font-bold font-body uppercase tracking-[1px]">
               EXPLORE SERVICES
             </span>
           </a>
         </div>
       </div>
 
-      {/* Layer 4 (z-40): Bottom gradient — transitions hero into the next section */}
-      <div className="absolute bottom-0 left-0 w-full h-[75px] bg-gradient-to-b from-transparent to-background pointer-events-none z-40" />
+      {/* Spacer pushes photo to bottom */}
+      <div className="flex-1" />
+
+      {/* Team photo card */}
+      <div className="relative z-10 w-full px-33.75">
+        <div className="relative w-full h-137.5 rounded-tl-[38px] rounded-tr-[38px] overflow-hidden">
+          {/* Top fade — blends photo edge into background */}
+          <div className="absolute top-0 left-0 right-0 h-20 bg-linear-to-b from-background to-transparent z-10 pointer-events-none" />
+          <Image
+            src="/images/pages/ourservices/ourservice%20hero.jpeg"
+            alt="Cluster team"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
+      </div>
+
+      {/* Bottom gradient — transitions into next section */}
+      <div className="absolute bottom-0 left-0 w-full h-18.75 bg-linear-to-b from-transparent to-background pointer-events-none z-40" />
     </section>
   );
 };

@@ -9,7 +9,7 @@ export const services: ServiceItem[] = [
     icon: "bar-chart",
     startPrice: "",
     badges: ["Output terstruktur", "Siap presentasi"],
-    photo: "/images/pages/ourservices/analisis_data.png",
+    photo: "/images/pages/ourservices/analisis_data_New.png",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const services: ServiceItem[] = [
     icon: "phone",
     startPrice: "",
     badges: ["Diskusi terarah", "Metode lebih tepat"],
-    photo: "/images/pages/ourservices/konsultasi.png",
+    photo: "/images/pages/ourservices/konsultasi_new.png",
   },
   {
     id: 3,

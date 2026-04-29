@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, CircleCheckBig } from "lucide-react";
 
 import { products } from "@/constants/product";
@@ -27,6 +27,18 @@ const chevronLeftVariants = {
 const chevronRightVariants = {
   rest: { x: 0 },
   hover: { x: 4 },
+};
+
+const triangleFloatAnimation = {
+  y: [0, -14, 0],
+  x: [0, -5, 0],
+  rotate: [21.32, 26, 21.32],
+};
+
+const circleFloatAnimation = {
+  y: [0, 12, 0],
+  x: [0, 6, 0],
+  rotate: [0, -8, 0],
 };
 
 const getCardsPerView = (width: number) => {
@@ -110,6 +122,7 @@ const ProductPortfolioSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [cardsPerView, setCardsPerView] = useState(1);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const update = () => setCardsPerView(getCardsPerView(window.innerWidth));
@@ -177,22 +190,52 @@ const ProductPortfolioSection = () => {
           </motion.button>
 
           <div className="relative w-full md:flex-1 md:min-w-0">
-            <Image
-              src="/icons/Triangle.svg"
-              alt=""
-              width={96}
-              height={96}
-              className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 opacity-50 rotate-[21.32deg] z-0 pointer-events-none"
+            <motion.div
+              className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 opacity-50 z-0 pointer-events-none"
+              animate={prefersReducedMotion ? { y: 0, x: 0, rotate: 21.32 } : triangleFloatAnimation}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: 5.4,
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                    }
+              }
               aria-hidden="true"
-            />
-            <Image
-              src="/icons/Circle.svg"
-              alt=""
-              width={96}
-              height={96}
+            >
+              <Image
+                src="/icons/Triangle.svg"
+                alt=""
+                width={96}
+                height={96}
+                className="rotate-[21.32deg]"
+                aria-hidden="true"
+              />
+            </motion.div>
+            <motion.div
               className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 opacity-50 z-0 pointer-events-none"
+              animate={prefersReducedMotion ? { y: 0, x: 0, rotate: 0 } : circleFloatAnimation}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : {
+                      duration: 4.8,
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                      delay: 0.45,
+                    }
+              }
               aria-hidden="true"
-            />
+            >
+              <Image
+                src="/icons/Circle.svg"
+                alt=""
+                width={96}
+                height={96}
+                aria-hidden="true"
+              />
+            </motion.div>
 
             <div className="relative z-10 overflow-hidden">
               <div

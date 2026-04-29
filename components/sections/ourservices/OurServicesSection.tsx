@@ -1,8 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/constants/services";
 import ScrollSection from "@/components/ui/ScrollSection";
 import ScrollCountUp from "@/components/ui/ScrollCountUp";
+import ServiceModal, { type ServiceType } from "./ServiceModal";
 
 // Small checkbox icon inside badges (matching Figma)
 const BadgeCheckIcon = () => (
@@ -20,8 +24,16 @@ const serviceIcons: Record<string, string> = {
   "clipboard": "/icons/logo_survei.svg",
 };
 
+const serviceTypeMap: Record<number, ServiceType> = {
+  1: "analisis",
+  2: "konsultasi",
+  3: "survei",
+};
+
 const OurServicesSection = () => {
+  const [activeModal, setActiveModal] = useState<ServiceType | null>(null);
   return (
+    <>
     <section id="our-services" className="relative w-full py-20 overflow-hidden">
       {/* Background overlay — #44152A, opacity 40% (Figma: rectangle bg) */}
       <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundColor: '#44152A' }} />
@@ -115,13 +127,16 @@ const OurServicesSection = () => {
                     src={service.photo}
                     alt={service.title}
                     fill
-                    className="object-cover"
+                    className={service.id <= 2 ? "object-contain scale-110" : "object-cover"}
                   />
                 </div>
 
                 {/* Learn more button — fixed width, single line */}
                 <div className="pt-2">
-                  <button className="relative w-28 h-11 bg-rose-700/10 rounded-full outline-1 -outline-offset-[0.89px] outline-rose-700/30 hover:bg-rose-700/20 transition-colors cursor-pointer">
+                  <button
+                    onClick={() => setActiveModal(serviceTypeMap[service.id])}
+                    className="relative w-28 h-11 bg-rose-700/10 rounded-full outline-1 -outline-offset-[0.89px] outline-rose-700/30 hover:bg-rose-700/20 transition-colors cursor-pointer"
+                  >
                     <span className="absolute left-3.75 top-1/2 -translate-y-1/2 text-stone-100 text-xs font-semibold font-body leading-5 whitespace-nowrap">
                       Learn more
                     </span>
@@ -178,6 +193,14 @@ const OurServicesSection = () => {
 
       </div>
     </section>
+
+    {/* Service modals */}
+    <ServiceModal
+      open={activeModal !== null}
+      service={activeModal}
+      onClose={() => setActiveModal(null)}
+    />
+    </>
   );
 };
 
