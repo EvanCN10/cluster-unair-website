@@ -1,6 +1,6 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import ProductHeroImageIntro from "@/components/sections/products/ProductHeroImageIntro";
 
 const ProductHero = () => {
   return (
@@ -35,14 +35,9 @@ const ProductHero = () => {
         </div>
 
         {/* Right Image */}
-        <Image
+        <ProductHeroImageIntro
           src="/images/pages/product/hero-product.png"
           alt="Cluster team studying together"
-          width={680}
-          height={600}
-          sizes="(max-width: 1023px) 100vw, 680px"
-          className="w-full max-w-[680px] h-auto object-cover rounded-photo"
-          priority
         />
       </div>
     </section>
