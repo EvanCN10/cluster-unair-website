@@ -23,6 +23,9 @@ const serviceIcons: Record<string, string> = {
 const OurServicesSection = () => {
   return (
     <section id="our-services" className="relative w-full py-20 overflow-hidden">
+      {/* Background overlay — #44152A, opacity 40% (Figma: rectangle bg) */}
+      <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundColor: '#44152A' }} />
+
       <div className="w-full max-w-7xl mx-auto px-10 flex flex-col items-center gap-14">
 
         {/* Section Title */}

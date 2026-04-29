@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { motion } from "framer-motion";
 import { products } from "@/constants/product";
 
 const ProductPortfolioSection = () => {
@@ -50,22 +51,34 @@ const ProductPortfolioSection = () => {
           {/* Cards Container - 3 Columns */}
           <div className="relative flex-1 flex flex-row items-stretch gap-8">
             {/* Decorative Icons */}
-            <Image
-              src="/icons/Triangle.svg"
-              alt=""
-              width={96}
-              height={96}
-              className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 opacity-50 rotate-[21.32deg] z-0 pointer-events-none"
-              aria-hidden="true"
-            />
-            <Image
-              src="/icons/Circle.svg"
-              alt=""
-              width={96}
-              height={96}
-              className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 opacity-50 z-0 pointer-events-none"
-              aria-hidden="true"
-            />
+            <motion.div
+              className="absolute opacity-50 rotate-[21.32deg] z-0 pointer-events-none"
+              style={{ top: '-48px', right: '-48px' }}
+              animate={{ y: [0, -14, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Image
+                src="/icons/Triangle.svg"
+                alt=""
+                width={96}
+                height={96}
+                aria-hidden="true"
+              />
+            </motion.div>
+            <motion.div
+              className="absolute opacity-50 z-0 pointer-events-none"
+              style={{ bottom: '-48px', left: '-48px' }}
+              animate={{ y: [0, 14, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+            >
+              <Image
+                src="/icons/Circle.svg"
+                alt=""
+                width={96}
+                height={96}
+                aria-hidden="true"
+              />
+            </motion.div>
             {visibleProducts.map((product) => (
               <div
                 key={product.id}

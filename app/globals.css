@@ -77,6 +77,10 @@
   --animate-marquee: marquee 35s linear infinite;
   --animate-float: float 4s ease-in-out infinite;
   --animate-float-delayed: float 4s ease-in-out 2s infinite;
+  --animate-float-y: float-y 3.5s ease-in-out infinite;
+  --animate-float-y-slow: float-y 5s ease-in-out 1s infinite;
+  --animate-float-y-alt: float-y 4s ease-in-out 0.8s infinite;
+  --animate-float-y-fast: float-y 3s ease-in-out 1.5s infinite;
 }
 
 @keyframes marquee {
@@ -87,6 +91,26 @@
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
   50%       { transform: translateY(-14px) rotate(4deg); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@layer utilities {
+  .animate-float-y {
+    animation: float-y 3.5s ease-in-out infinite;
+  }
+  .animate-float-y-slow {
+    animation: float-y 5s ease-in-out 1s infinite;
+  }
+  .animate-float-y-alt {
+    animation: float-y 4s ease-in-out 0.8s infinite;
+  }
+  .animate-float-y-fast {
+    animation: float-y 3s ease-in-out 1.5s infinite;
+  }
 }
 
 /* ================================

@@ -209,20 +209,40 @@ const EventActivitiesSection = () => {
   return (
     <section className="relative w-full overflow-hidden pt-35">
       {/* Sigma — top left */}
-      <div className="absolute left-25 top-17.5 opacity-50 -rotate-10 pointer-events-none select-none">
-        <Image src="/icons/Sigma.svg" alt="" width={80} height={80} />
+      <div
+        className="absolute left-25 top-17.5 pointer-events-none select-none"
+        style={{ animation: "float-y 3.5s ease-in-out infinite" }}
+      >
+        <div className="opacity-50 -rotate-10">
+          <Image src="/icons/Sigma.svg" alt="" width={80} height={80} />
+        </div>
       </div>
       {/* Table — right, mid-upper */}
-      <div className="absolute right-25 top-140.5 opacity-50 rotate-0 pointer-events-none select-none">
-        <Image src="/icons/Table.svg" alt="" width={80} height={80} />
+      <div
+        className="absolute right-25 top-140.5 pointer-events-none select-none"
+        style={{ animation: "float-y 5s ease-in-out 1s infinite" }}
+      >
+        <div className="opacity-50">
+          <Image src="/icons/Table.svg" alt="" width={80} height={80} />
+        </div>
       </div>
       {/* Histogram — left, mid-lower */}
-      <div className="absolute left-25 top-275 opacity-50 rotate-0 pointer-events-none select-none">
-        <Image src="/icons/histogram2.svg" alt="" width={120} height={120} />
+      <div
+        className="absolute left-25 top-275 pointer-events-none select-none"
+        style={{ animation: "float-y 4s ease-in-out 0.8s infinite" }}
+      >
+        <div className="opacity-50">
+          <Image src="/icons/histogram2.svg" alt="" width={120} height={120} />
+        </div>
       </div>
       {/* Pie chart — bottom right */}
-      <div className="absolute right-35 bottom-0 opacity-50 rotate-10 pointer-events-none select-none">
-        <Image src="/icons/pie-chart.svg" alt="" width={110} height={110} />
+      <div
+        className="absolute right-35 bottom-0 pointer-events-none select-none"
+        style={{ animation: "float-y 3s ease-in-out 1.5s infinite" }}
+      >
+        <div className="opacity-50 rotate-10">
+          <Image src="/icons/pie-chart.svg" alt="" width={110} height={110} />
+        </div>
       </div>
 
       <div className="relative w-full max-w-300 mx-auto px-10 flex flex-col items-start gap-0">
