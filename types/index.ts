@@ -26,13 +26,6 @@ export type TestimonialItem = {
   name: string
 }
 
-// DATA FAQ
-export type FAQItem = {
-  id: number
-  question: string
-  answer: string
-}
-
 // DATA EVENT
 export type EventItem = {
   id: number
@@ -61,13 +54,6 @@ export type ProductItem = {
   features: string[]
   coverImage: string
   learnMoreUrl: string
-}
-
-// DATA TESTIMONI
-export type TestimonialItem = {
-  id: number
-  name: string
-  quote: string
 }
 
 // DATA FAQ
