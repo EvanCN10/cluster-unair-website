@@ -469,14 +469,113 @@ const SurveiContent = () => (
 );
 
 // ── Main Modal Component ──────────────────────────────────────────────────────
-const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
+const ServiceModalContent = ({
+  service,
+  onClose,
+}: {
+  service: ServiceType;
+  onClose: () => void;
+}) => {
   const [page, setPage] = useState(0);
 
-  // Reset page when modal opens
-  useEffect(() => {
-    if (open) setPage(0);
-  }, [open, service]);
+  const isAnalisis = service === "analisis";
+  const totalPages = isAnalisis ? 2 : 1;
 
+  const titles: Record<ServiceType, string> = {
+    analisis: "Analisis Data",
+    konsultasi: "Konsultasi Data",
+    survei: "Survei",
+  };
+
+  const subtitle =
+    "Panduan alur komunikasi dan pengerjaan untuk memastikan hasil yang terarah dan sesuai kebutuhan.";
+
+  return (
+    <>
+      {/* Modal panel */}
+      <motion.div
+        key="panel"
+        initial={{ opacity: 0, scale: 0.93, y: 24 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.93, y: 24 }}
+        transition={{ type: "spring", stiffness: 300, damping: 28 }}
+        className="relative w-full max-w-180"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <ModalShell title={titles[service]} subtitle={subtitle} onClose={onClose}>
+          {/* Animated page content */}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={`${service}-${page}`}
+              initial={{ opacity: 0, x: page === 0 ? -20 : 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: page === 0 ? 20 : -20 }}
+              transition={{ duration: 0.22 }}
+            >
+              {service === "analisis" && page === 0 && <AnalisisDataPage1 />}
+              {service === "analisis" && page === 1 && <AnalisisDataPage2 />}
+              {service === "konsultasi" && <KonsultasiContent />}
+              {service === "survei" && <SurveiContent />}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Pagination (only for Analisis Data) */}
+          {isAnalisis && (
+            <div className="flex items-center justify-between mt-8">
+              {/* Prev */}
+              <button
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+                disabled={page === 0}
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                aria-label="Halaman sebelumnya"
+              >
+                <Image
+                  src="/icons/panah_before.svg"
+                  alt="prev"
+                  width={16}
+                  height={16}
+                />
+              </button>
+
+              {/* Dots */}
+              <div className="flex gap-2 items-center">
+                {Array.from({ length: totalPages }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setPage(i)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      i === page ? "w-6 bg-gold" : "w-2 bg-white/20"
+                    }`}
+                    aria-label={`Halaman ${i + 1}`}
+                  />
+                ))}
+              </div>
+
+              {/* Next */}
+              <button
+                onClick={() =>
+                  setPage((p) => Math.min(totalPages - 1, p + 1))
+                }
+                disabled={page === totalPages - 1}
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                aria-label="Halaman berikutnya"
+              >
+                <Image
+                  src="/icons/panah_after.svg"
+                  alt="next"
+                  width={16}
+                  height={16}
+                />
+              </button>
+            </div>
+          )}
+        </ModalShell>
+      </motion.div>
+    </>
+  );
+};
+
+const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
   // Lock body scroll
   useEffect(() => {
     if (open) {
@@ -498,18 +597,6 @@ const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
     return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
 
-  const isAnalisis = service === "analisis";
-  const totalPages = isAnalisis ? 2 : 1;
-
-  const titles: Record<ServiceType, string> = {
-    analisis: "Analisis Data",
-    konsultasi: "Konsultasi Data",
-    survei: "Survei",
-  };
-
-  const subtitle =
-    "Panduan alur komunikasi dan pengerjaan untuk memastikan hasil yang terarah dan sesuai kebutuhan.";
-
   return (
     <AnimatePresence>
       {open && service && (
@@ -524,77 +611,7 @@ const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
           style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}
           onClick={onClose}
         >
-          {/* Modal panel */}
-          <motion.div
-            key="panel"
-            initial={{ opacity: 0, scale: 0.93, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.93, y: 24 }}
-            transition={{ type: "spring", stiffness: 300, damping: 28 }}
-            className="relative w-full max-w-180"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ModalShell
-              title={titles[service]}
-              subtitle={subtitle}
-              onClose={onClose}
-            >
-              {/* Animated page content */}
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${service}-${page}`}
-                  initial={{ opacity: 0, x: page === 0 ? -20 : 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: page === 0 ? 20 : -20 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  {service === "analisis" && page === 0 && <AnalisisDataPage1 />}
-                  {service === "analisis" && page === 1 && <AnalisisDataPage2 />}
-                  {service === "konsultasi" && <KonsultasiContent />}
-                  {service === "survei" && <SurveiContent />}
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Pagination (only for Analisis Data) */}
-              {isAnalisis && (
-                <div className="flex items-center justify-between mt-8">
-                  {/* Prev */}
-                  <button
-                    onClick={() => setPage((p) => Math.max(0, p - 1))}
-                    disabled={page === 0}
-                    className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    aria-label="Halaman sebelumnya"
-                  >
-                    <Image src="/icons/panah_before.svg" alt="prev" width={16} height={16} />
-                  </button>
-
-                  {/* Dots */}
-                  <div className="flex gap-2 items-center">
-                    {Array.from({ length: totalPages }).map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setPage(i)}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                          i === page ? "w-6 bg-gold" : "w-2 bg-white/20"
-                        }`}
-                        aria-label={`Halaman ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Next */}
-                  <button
-                    onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-                    disabled={page === totalPages - 1}
-                    className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    aria-label="Halaman berikutnya"
-                  >
-                    <Image src="/icons/panah_after.svg" alt="next" width={16} height={16} />
-                  </button>
-                </div>
-              )}
-            </ModalShell>
-          </motion.div>
+          <ServiceModalContent service={service} onClose={onClose} />
         </motion.div>
       )}
     </AnimatePresence>
