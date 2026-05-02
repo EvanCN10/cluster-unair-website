@@ -24,19 +24,19 @@ const CLIENT_LOGOS = [
     className: "h-14 w-auto sm:h-16 md:h-20 xl:w-40 xl:h-40",
   },
   {
-    src: "/images/pages/main/client-logo/Image 8.png",
+    src: "/images/pages/main/client-logo/Image_8.png",
     className: "h-14 w-auto sm:h-16 md:h-20 xl:w-36 xl:h-36",
   },
   {
-    src: "/images/pages/main/client-logo/Image 9.png",
+    src: "/images/pages/main/client-logo/Image_9.png",
     className: "h-12 w-auto sm:h-14 md:h-16 xl:w-28 xl:h-28",
   },
   {
-    src: "/images/pages/main/client-logo/Image 10.png",
+    src: "/images/pages/main/client-logo/Image_10.png",
     className: "h-14 w-auto sm:h-16 md:h-20 xl:w-36 xl:h-36",
   },
   {
-    src: "/images/pages/main/client-logo/Image 11.png",
+    src: "/images/pages/main/client-logo/Image_11.png",
     className: "h-14 w-auto sm:h-16 md:h-20 xl:w-32 xl:h-36",
   },
 ] as const;

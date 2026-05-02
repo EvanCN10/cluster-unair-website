@@ -92,7 +92,8 @@ const OurServicesSection = () => {
                     <span className="text-orange-300 text-xs font-bold font-body leading-4 tracking-wide">
                       {String(service.id).padStart(2, "0")}
                     </span>
-                    <h3 className="text-stone-100 text-4xl font-bold font-spartan leading-tight">
+                    <h3 className="text-stone-100 text-2xl
+                     lg:text-4xl font-bold font-spartan leading-tight">
                       {service.title}
                     </h3>
                   </div>
@@ -110,7 +111,7 @@ const OurServicesSection = () => {
                 </div>
 
                 {/* Description */}
-                <p className="text-stone-300 text-sm font-normal font-spartan leading-5">
+                <p className="text-stone-300 text-[18px] xl:text-sm font-normal font-spartan leading-5">
                   {service.description}
                 </p>
 
