@@ -1,28 +1,41 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 const LimitedOfferSection = () => {
   return (
     <section className="w-full flex justify-center px-4 sm:px-6 lg:px-10 py-section">
       <div className="relative w-full max-w-360">
         {/* Decorative icons outside the card */}
-        <Image
-          src="/icons/Phi.svg"
-          alt=""
-          width={100}
-          height={100}
-          className="absolute -top-10 -right-4 opacity-60 rotate-12 z-10"
-          aria-hidden="true"
-        />
-        <Image
-          src="/icons/Square.svg"
-          alt=""
-          width={100}
-          height={100}
-          className="absolute -bottom-10 -left-4 opacity-60 -rotate-12 z-10"
-          aria-hidden="true"
-        />
+        <motion.div
+          className="absolute -top-10 -right-4 opacity-60 rotate-12 z-10 pointer-events-none"
+          animate={{ y: [0, -14, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/icons/Phi.svg"
+            alt=""
+            width={100}
+            height={100}
+            aria-hidden="true"
+          />
+        </motion.div>
+        <motion.div
+          className="absolute -bottom-10 -left-4 opacity-60 -rotate-12 z-10 pointer-events-none"
+          animate={{ y: [0, 14, 0] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+        >
+          <Image
+            src="/icons/Square.svg"
+            alt=""
+            width={100}
+            height={100}
+            aria-hidden="true"
+          />
+        </motion.div>
 
         {/* Main Card Container with Golden Gradient Border */}
         <div
