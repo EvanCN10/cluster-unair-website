@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/Button";
 const Navbar = () => {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const ourServicesToggleRef = useRef<HTMLInputElement>(null);
-  const ourServicesTriggerRef = useRef<HTMLLabelElement>(null);
+  const ourServicesTriggerRef = useRef<HTMLDivElement>(null);
   const ourServicesMenuRef = useRef<HTMLDivElement>(null);
 
   const closeOurServices = useCallback(() => {
@@ -24,10 +25,15 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   }, []);
 
+  const closeMobileServices = useCallback(() => {
+    setIsMobileServicesOpen(false);
+  }, []);
+
   const closeAllMenus = useCallback(() => {
     closeOurServices();
     closeMobileMenu();
-  }, [closeMobileMenu, closeOurServices]);
+    closeMobileServices();
+  }, [closeMobileMenu, closeMobileServices, closeOurServices]);
 
   // Close on initial mount (handles browsers restoring form state).
   useEffect(() => {
@@ -113,6 +119,37 @@ const Navbar = () => {
     [closeAllMenus, pathname],
   );
 
+  const onSameRouteScrollToId = useCallback(
+    (
+        targetPath: string,
+        targetId: string,
+      ): React.MouseEventHandler<HTMLAnchorElement> =>
+      (event) => {
+        closeAllMenus();
+
+        if (pathname !== targetPath) return;
+
+        event.preventDefault();
+
+        // Mobile drawer locks scroll via overflow:hidden.
+        // Defer scrolling until after state updates/effects release the lock.
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            // Use a real hash update so CSS `:target` highlight animates.
+            // Also re-trigger the animation when selecting the same item.
+            if (window.location.hash === `#${targetId}`) {
+              const cleared = new URL(window.location.href);
+              cleared.hash = "";
+              window.history.replaceState(null, "", cleared.toString());
+            }
+
+            window.location.hash = targetId;
+          });
+        });
+      },
+    [closeAllMenus, pathname],
+  );
+
   return (
     <div className="w-full flex justify-center">
       <div className="w-[min(1400px,calc(100%-2rem))] h-18 bg-red-950/30 rounded-[1567.88px] outline-[1.57px] outline-offset-[-1.57px] outline-white/10 flex items-center justify-between fixed mt-4 z-50 backdrop-blur-sm gap-8 px-4 xl:px-5">
@@ -150,19 +187,28 @@ const Navbar = () => {
                 className="peer sr-only"
               />
 
-              <label
-                htmlFor="our-services-toggle"
+              <div
                 ref={ourServicesTriggerRef}
                 data-property-1="Frame 6"
-                className="w-full flex justify-start items-center gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden group select-none relative z-50 peer-checked:[&_svg]:rotate-180"
+                className="w-full flex justify-start items-center gap-2 list-none [&::-webkit-details-marker]:hidden group select-none relative z-50 peer-checked:[&_svg]:rotate-180"
               >
-                <span className="w-40 h-9 inline-flex items-center justify-center text-center text-white text-xl xl:text-2xl font-bold font-['Poppins'] leading-none whitespace-nowrap relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[3px] after:w-full after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-200 after:ease-out group-hover:after:scale-x-100">
+                <Link
+                  href="/ourservices"
+                  onClick={onSameRouteScrollTop("/ourservices")}
+                  className="w-40 h-9 inline-flex items-center justify-center text-center text-white text-xl xl:text-2xl font-bold font-['Poppins'] leading-none whitespace-nowrap cursor-pointer relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[3px] after:w-full after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-200 after:ease-out group-hover:after:scale-x-100"
+                >
                   Our Services
-                </span>
-                <span>
+                </Link>
+
+                {/* Chevron ONLY toggles dropdown */}
+                <label
+                  htmlFor="our-services-toggle"
+                  aria-label="Toggle Our Services menu"
+                  className="cursor-pointer"
+                >
                   <ChevronDown className="transition-transform duration-200 ease-out" />
-                </span>
-              </label>
+                </label>
+              </div>
 
               <div
                 aria-hidden="true"
@@ -178,8 +224,11 @@ const Navbar = () => {
               >
                 <label htmlFor="our-services-toggle" className="block">
                   <Link
-                    href="/ourservices"
-                    onClick={onSameRouteScrollTop("/ourservices")}
+                    href="/ourservices#our-service-analisis"
+                    onClick={onSameRouteScrollToId(
+                      "/ourservices",
+                      "our-service-analisis",
+                    )}
                     className="block px-4 py-2 text-white text-xl font-bold font-['Poppins'] hover:bg-white/5 transition-colors duration-200"
                   >
                     Analisis Data
@@ -187,8 +236,11 @@ const Navbar = () => {
                 </label>
                 <label htmlFor="our-services-toggle" className="block">
                   <Link
-                    href="/ourservices"
-                    onClick={onSameRouteScrollTop("/ourservices")}
+                    href="/ourservices#our-service-konsultasi"
+                    onClick={onSameRouteScrollToId(
+                      "/ourservices",
+                      "our-service-konsultasi",
+                    )}
                     className="block px-4 py-2 text-white text-xl font-bold font-['Poppins'] hover:bg-white/5 transition-colors duration-200"
                   >
                     Konsultasi
@@ -196,8 +248,11 @@ const Navbar = () => {
                 </label>
                 <label htmlFor="our-services-toggle" className="block">
                   <Link
-                    href="/ourservices"
-                    onClick={onSameRouteScrollTop("/ourservices")}
+                    href="/ourservices#our-service-survei"
+                    onClick={onSameRouteScrollToId(
+                      "/ourservices",
+                      "our-service-survei",
+                    )}
                     className="block px-4 py-2 text-white text-xl font-bold font-['Poppins'] hover:bg-white/5 transition-colors duration-200"
                   >
                     Survei
@@ -327,33 +382,62 @@ const Navbar = () => {
                   </Link>
 
                   <div className="flex flex-col gap-3">
-                    <div className="text-white text-2xl font-bold font-['Poppins'] inline-flex items-center gap-2 select-none">
-                      Our Services
-                      <ChevronDown className="opacity-70" />
+                    <div className="inline-flex items-center gap-2">
+                      <Link
+                        href="/ourservices"
+                        onClick={onSameRouteScrollTop("/ourservices")}
+                        className="text-white text-2xl font-bold font-['Poppins']"
+                      >
+                        Our Services
+                      </Link>
+                      <button
+                        type="button"
+                        aria-label="Toggle Our Services menu"
+                        onClick={() => setIsMobileServicesOpen((o) => !o)}
+                        className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-white/5 outline outline-1 outline-offset-[-1px] outline-white/10 cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`transition-transform duration-200 ease-out opacity-70 ${
+                            isMobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
                     </div>
-                    <div className="pl-4 flex flex-col gap-2">
-                      <Link
-                        href="/ourservices"
-                        onClick={onSameRouteScrollTop("/ourservices")}
-                        className="text-white/90 text-xl font-bold font-['Poppins']"
-                      >
-                        Analisis Data
-                      </Link>
-                      <Link
-                        href="/ourservices"
-                        onClick={onSameRouteScrollTop("/ourservices")}
-                        className="text-white/90 text-xl font-bold font-['Poppins']"
-                      >
-                        Konsultasi
-                      </Link>
-                      <Link
-                        href="/ourservices"
-                        onClick={onSameRouteScrollTop("/ourservices")}
-                        className="text-white/90 text-xl font-bold font-['Poppins']"
-                      >
-                        Survei
-                      </Link>
-                    </div>
+
+                    {isMobileServicesOpen ? (
+                      <div className="pl-4 flex flex-col gap-2">
+                        <Link
+                          href="/ourservices#our-service-analisis"
+                          onClick={onSameRouteScrollToId(
+                            "/ourservices",
+                            "our-service-analisis",
+                          )}
+                          className="text-white/90 text-xl font-bold font-['Poppins']"
+                        >
+                          Analisis Data
+                        </Link>
+                        <Link
+                          href="/ourservices#our-service-konsultasi"
+                          onClick={onSameRouteScrollToId(
+                            "/ourservices",
+                            "our-service-konsultasi",
+                          )}
+                          className="text-white/90 text-xl font-bold font-['Poppins']"
+                        >
+                          Konsultasi
+                        </Link>
+                        <Link
+                          href="/ourservices#our-service-survei"
+                          onClick={onSameRouteScrollToId(
+                            "/ourservices",
+                            "our-service-survei",
+                          )}
+                          className="text-white/90 text-xl font-bold font-['Poppins']"
+                        >
+                          Survei
+                        </Link>
+                      </div>
+                    ) : null}
                   </div>
 
                   <Link

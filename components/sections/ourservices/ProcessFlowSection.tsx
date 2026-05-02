@@ -34,10 +34,13 @@ const ProcessFlowSection = () => {
 
         {/* Steps row */}
         <ScrollSection className="self-stretch py-10 relative">
-          {/* Connecting line — from center of circle 1 to center of circle 4 */}
-          <div className="absolute top-18 left-[12.5%] right-[12.5%] h-0.5 opacity-30 bg-linear-to-r from-orange-300/0 via-orange-300 to-orange-300/0" />
+          {/* Connecting line — horizontal on desktop */}
+          <div className="hidden md:block absolute top-18 left-[12.5%] right-[12.5%] h-0.5 opacity-30 bg-linear-to-r from-orange-300/0 via-orange-300 to-orange-300/0" />
 
-          <div className="flex justify-between items-start">
+          {/* Connecting line — vertical on mobile */}
+          <div className="md:hidden absolute left-1/2 -translate-x-1/2 top-8 bottom-8 w-0.5 opacity-30 bg-linear-to-b from-orange-300/0 via-orange-300 to-orange-300/0" />
+
+          <div className="flex flex-col md:flex-row md:justify-between items-center md:items-start gap-10 md:gap-0">
             {steps.map((step) => (
               <div key={step.id} className="relative z-10 flex flex-col items-center gap-4 flex-1">
                 {/* Circle */}

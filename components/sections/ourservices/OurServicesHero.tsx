@@ -41,12 +41,12 @@ const OurServicesHero = () => {
       <div className="flex-1" />
 
       {/* Team photo card */}
-      <div className="relative z-10 w-full px-33.75">
-        <div className="relative w-full h-137.5 rounded-tl-[38px] rounded-tr-[38px] overflow-hidden">
+      <div className="relative z-10 w-full px-4 sm:px-10 md:px-20 lg:px-33.75">
+        <div className="relative w-full h-72 sm:h-96 md:h-112 lg:h-137.5 rounded-tl-[38px] rounded-tr-[38px] overflow-hidden">
           {/* Top fade — blends photo edge into background */}
           <div className="absolute top-0 left-0 right-0 h-20 bg-linear-to-b from-background to-transparent z-10 pointer-events-none" />
           <Image
-            src="/images/pages/ourservices/ourservice%20hero.jpeg"
+            src="/images/pages/ourservices/ourservice_hero.jpeg"
             alt="Cluster team"
             fill
             className="object-cover object-center"

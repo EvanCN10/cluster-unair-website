@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/constants/services";
-import ScrollSection from "@/components/ui/ScrollSection";
 import ScrollCountUp from "@/components/ui/ScrollCountUp";
 import ServiceModal, { type ServiceType } from "./ServiceModal";
 
@@ -32,20 +31,22 @@ const serviceTypeMap: Record<number, ServiceType> = {
 
 const OurServicesSection = () => {
   const [activeModal, setActiveModal] = useState<ServiceType | null>(null);
+
   return (
     <>
-    <section id="our-services" className="relative w-full py-20 overflow-hidden">
+    <section id="our-services" className="relative isolate w-full py-20 overflow-hidden">
       {/* Background overlay — #44152A, opacity 40% (Figma: rectangle bg) */}
-      <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundColor: '#44152A' }} />
+      <div
+        className="absolute inset-0 z-0 opacity-40 pointer-events-none"
+        style={{ backgroundColor: "#44152A" }}
+      />
 
-      <div className="w-full max-w-7xl mx-auto px-10 flex flex-col items-center gap-14">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-10 flex flex-col items-center gap-14">
 
         {/* Section Title */}
-        <ScrollSection>
-          <h2 className="text-center text-orange-200 text-4xl font-bold font-heading leading-[57.60px]">
-            OUR SERVICES
-          </h2>
-        </ScrollSection>
+        <h2 className="text-center text-[#ffdbc5] text-4xl font-bold font-heading leading-[57.60px] [text-shadow:0px_4px_30px_rgba(251,232,232,0.5)]">
+          OUR SERVICES
+        </h2>
 
         {/* Cards grid — Sigma & Table icons anchored to this container */}
         <div className="relative w-full grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -72,8 +73,15 @@ const OurServicesSection = () => {
             />
           </div>
 
-          {services.map((service) => (
-            <div key={service.id} className="relative flex flex-col p-6 bg-pink-950/90 rounded-3xl shadow-[0px_3.55px_13.31px_0px_rgba(251,232,232,0.25)] outline-2 -outline-offset-[0.89px] outline-white/50 backdrop-blur-[1.33px] gap-4 overflow-hidden h-full">
+          {services.map((service) => {
+            const cardId = `our-service-${serviceTypeMap[service.id]}`;
+
+            return (
+              <div
+                key={service.id}
+                id={cardId}
+                className="relative flex flex-col p-6 bg-pink-950/90 rounded-3xl shadow-[0px_3.55px_13.31px_0px_rgba(251,232,232,0.25)] outline-2 -outline-offset-[0.89px] outline-white/50 backdrop-blur-[1.33px] gap-4 overflow-hidden h-full scroll-mt-28 transform-gpu transition-transform duration-300 ease-out"
+              >
 
                 {/* Top shimmer line */}
                 <div className="absolute top-[0.89px] left-[0.89px] right-[0.89px] h-px bg-linear-to-r from-white/0 via-white/20 to-white/0 pointer-events-none" />
@@ -147,14 +155,15 @@ const OurServicesSection = () => {
                   </button>
                 </div>
               </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Trusted Partner + Pricelist Row */}
-        <ScrollSection className="flex flex-col sm:flex-row items-center gap-10">
+        <div className="flex flex-col sm:flex-row items-center gap-10">
 
           {/* Trusted Partner badge */}
-          <div className="p-4 bg-pink-950 rounded-xl shadow-[0px_24px_48px_0px_rgba(0,0,0,0.40)] outline-1 outline-white/10 flex items-center gap-4">
+          <div className="p-4 bg-pink-950 rounded-xl shadow-[0px_24px_48px_0px_rgba(0,0,0,0.40)] drop-shadow-[0px_0px_5px_rgba(251,232,232,0.4)] border border-white/75 flex items-center gap-4">
             <div className="w-12 h-12 bg-orange-300/10 rounded-3xl flex items-center justify-center shrink-0">
               <div className="w-6 h-6 relative">
                 <Image
@@ -181,16 +190,16 @@ const OurServicesSection = () => {
             href="https://drive.google.com/file/d/1AeuWLgh31rx67bldrez8By-JAANUDH7r/view"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 pt-3.5 pb-4 bg-linear-to-b from-yellow-400 to-amber-500 rounded-2xl outline-2 -outline-offset-2 outline-red-900 flex items-center justify-center cursor-pointer
+            className="px-8 pt-3.5 pb-4 bg-linear-to-b from-yellow-300 to-amber-400 rounded-2xl outline-2 -outline-offset-2 outline-red-900 flex items-center justify-center cursor-pointer shadow-[0px_4px_20px_0px_rgba(255,193,7,0.55)]
               transition-all duration-200
-              hover:scale-105 hover:shadow-[0px_8px_24px_0px_rgba(255,152,0,0.45)]
+              hover:scale-105 hover:from-yellow-200 hover:to-yellow-400 hover:shadow-[0px_8px_28px_0px_rgba(255,193,7,0.70)]
               active:scale-95 active:brightness-90"
           >
             <span className="w-28 text-center text-rose-900 text-xl font-bold font-body uppercase">
               PRICELIST
             </span>
           </Link>
-        </ScrollSection>
+        </div>
 
       </div>
     </section>
