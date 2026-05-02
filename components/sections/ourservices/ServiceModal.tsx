@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -80,7 +81,7 @@ const ModalShell = ({
   children: React.ReactNode;
 }) => (
   <div
-    className="relative flex flex-col w-full rounded-3xl overflow-hidden border border-[rgba(83,4,4,0.4)]"
+    className="relative flex flex-col w-full h-full max-h-full min-h-0 rounded-3xl overflow-hidden border border-[rgba(83,4,4,0.4)]"
     style={{
       background:
         "linear-gradient(146deg, rgba(255,255,255,0.008) 0%, rgba(255,255,255,0.004) 100%), linear-gradient(90deg, rgba(49,4,25,0.95) 0%, rgba(49,4,25,0.95) 100%)",
@@ -97,7 +98,7 @@ const ModalShell = ({
 
     {/* Header */}
     <div
-      className="flex flex-col items-center gap-3 px-10 pt-12 pb-8"
+      className="shrink-0 flex flex-col items-center gap-3 px-10 pt-12 pb-8"
       style={{
         background:
           "linear-gradient(180deg, rgba(183,31,59,0.15) 0%, rgba(183,31,59,0) 100%)",
@@ -128,12 +129,12 @@ const ModalShell = ({
     </div>
 
     {/* Scrollable body */}
-    <div className="overflow-y-auto max-h-[60vh] px-10 pb-8 sm:px-12">
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-10 pb-8 sm:px-12">
       {children}
     </div>
 
     {/* Footer */}
-    <div className="border-t border-white/5 bg-black/40 flex items-center justify-center py-6 px-12">
+    <div className="shrink-0 border-t border-white/5 bg-black/40 flex items-center justify-center py-6 px-12">
       <PhoneButton />
     </div>
   </div>
@@ -228,17 +229,6 @@ const AnalisisDataPage1 = () => (
 
 const AnalisisDataPage2 = () => (
   <div className="flex flex-col gap-7">
-    {/* Step 6 */}
-    <div className="relative flex gap-5 items-start">
-      <StepNumber n={6} />
-      <Divider />
-      <div className="pb-2 pt-1.5 flex-1">
-        <p className="text-white text-[15px] font-medium leading-6">
-          Proses pengerjaan analisis sesuai dengan kesepakatan waktu.
-        </p>
-      </div>
-    </div>
-
     {/* Step 7 */}
     <div className="relative flex gap-5 items-start">
       <StepNumber n={7} />
@@ -499,7 +489,7 @@ const ServiceModalContent = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.93, y: 24 }}
         transition={{ type: "spring", stiffness: 300, damping: 28 }}
-        className="relative w-full max-w-180"
+        className="relative w-full min-h-0 max-w-[calc(100vw-2rem)] sm:max-w-180 h-[calc(100dvh-2rem)] sm:h-[calc(100dvh-4rem)]"
         onClick={(e) => e.stopPropagation()}
       >
         <ModalShell title={titles[service]} subtitle={subtitle} onClose={onClose}>
@@ -590,14 +580,17 @@ const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
 
   // Close on Escape
   useEffect(() => {
+    if (!open) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [onClose]);
+  }, [open, onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  const modal = (
     <AnimatePresence>
       {open && service && (
         // Backdrop
@@ -607,7 +600,7 @@ const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-1000 flex items-center justify-center p-4 sm:p-8"
           style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}
           onClick={onClose}
         >
@@ -616,6 +609,8 @@ const ServiceModal = ({ open, service, onClose }: ServiceModalProps) => {
       )}
     </AnimatePresence>
   );
+
+  return createPortal(modal, document.body);
 };
 
 export default ServiceModal;
