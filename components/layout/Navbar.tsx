@@ -153,6 +153,7 @@ const Navbar = () => {
   return (
     <div className="w-full flex justify-center">
       <div className="w-[min(1400px,calc(100%-2rem))] h-18 bg-red-950/30 rounded-[1567.88px] outline-[1.57px] outline-offset-[-1.57px] outline-white/10 flex items-center justify-between fixed mt-4 z-50 backdrop-blur-sm gap-8 px-4 xl:px-5">
+      <Link href="/" onClick={onAboutClick} className="cursor-pointer">
         <div className="flex justify-start items-center gap-3 xl:gap-4">
           <img
             className="w-14.5 h-13.25"
@@ -163,6 +164,7 @@ const Navbar = () => {
             Club of Statistician and Surveyor
           </div>
         </div>
+      </Link>
         {/* Desktop menu */}
         <div className="h-14 hidden lg:flex justify-start items-center gap-6 xl:gap-10 min-w-0">
           <div className="flex justify-start items-center gap-6 xl:gap-10 min-w-0">

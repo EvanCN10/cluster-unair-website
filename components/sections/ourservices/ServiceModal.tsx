@@ -279,44 +279,6 @@ const AnalisisDataPage2 = () => (
         </div>
       </div>
     </div>
-
-    {/* Step 10 */}
-    <div className="flex gap-5 items-start">
-      <StepNumber n={10} />
-      <div className="pb-2 pt-1.5 flex-1 flex flex-col gap-4">
-        <p className="text-white text-[15px] font-medium leading-6">
-          Apabila membutuhkan konsultasi via tatap muka secara daring selama
-          pengerjaan analisis, klien dapat menambah biaya tambahan.
-        </p>
-        {/* Extra card */}
-        <div
-          className="flex gap-4 items-start p-4.25 rounded-[12px] border border-[rgba(226,179,91,0.2)]"
-          style={{
-            background:
-              "linear-gradient(131deg, rgba(226,179,91,0.1) 0%, rgba(226,179,91,0.02) 100%)",
-          }}
-        >
-          <div className="w-9 h-9 shrink-0 rounded-[10px] bg-[rgba(226,179,91,0.2)] flex items-center justify-center">
-            <div className="relative w-5 h-5">
-              <Image src="/icons/Logo_Kamera.svg" alt="" fill className="object-contain" />
-            </div>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <p className="text-white text-[15px] font-bold leading-5.5">
-              Konsultasi Daring Ekstra
-            </p>
-            <p className="text-white/85 text-[14px] leading-5.25">
-              Maksimal 1 jam per sesi tatap muka daring dengan tim analis.
-            </p>
-            <div className="inline-flex items-center px-2.75 py-1.25 rounded-md bg-[rgba(226,179,91,0.15)] border border-[rgba(226,179,91,0.2)] self-start">
-              <span className="text-gold text-[13px] font-bold">
-                Rp 25.000 / tatap muka
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 );
 
