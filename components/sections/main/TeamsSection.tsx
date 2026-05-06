@@ -92,7 +92,7 @@ const TeamsSection = () => {
         logoImg="/images/pages/main/teams/9.png"
         logoAlt="TEMA"
         logoJudul="TEMA"
-        logoDeskripsi="Humas bertanggungjawab dengan pihak eksternal dari Cluster. Tim ini bekerja sebagai “Pintu Masuk” klien terhadap Cluster. Selain itu, Humas juga bertugas menjaga citra Cluster melalui media sosial."
+        logoDeskripsi="Tim ini bertindak pada pelaksanaan kegiatan-kegiatan Cluster, khususnya pada internal cluster itu sendiri. Tim yang diketuai oleh Ale ini bertanggungjawab membangun keharmonisan serta menyelenggarakan kegiatan-kegiatan pelatihan untuk internal cluster."
       />
     </TeamsCarousel>
   );
