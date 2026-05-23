@@ -10,7 +10,7 @@ const OurServicesPage = () => {
   return (
     <main
       className="relative bg-background bg-cover bg-top bg-no-repeat"
-      style={{ backgroundImage: "url('/background/main-bg.png')" }}
+      style={{ backgroundImage: "url('/background/main-bg.avif')" }}
     >
       <ScrollSection fadeOut={false} className="relative z-10 flex justify-center">
         <OurServicesHero />

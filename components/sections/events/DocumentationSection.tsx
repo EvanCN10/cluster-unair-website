@@ -40,13 +40,13 @@ const DocumentationSection = () => {
           style={{ gridColumn: "1 / span 2", gridRow: "1 / span 2" }}
           onClick={() =>
             openImage(
-              "/images/pages/event/documentation/Row 1 & 2.png",
+              "/images/pages/event/documentation/Row-1-&-2.png",
               "Documentation row 1 and 2",
             )
           }
         >
           <Image
-            src="/images/pages/event/documentation/Row 1 & 2.png"
+            src="/images/pages/event/documentation/Row-1-&-2.png"
             alt="Documentation row 1 and 2"
             fill
             className="object-cover transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.05]"
@@ -116,13 +116,13 @@ const DocumentationSection = () => {
           style={{ gridColumn: "1", gridRow: "3" }}
           onClick={() =>
             openImage(
-              "/images/pages/event/documentation/Row 3 & 4.png",
+              "/images/pages/event/documentation/Row-3-&-4.png",
               "Documentation row 3 and 4",
             )
           }
         >
           <Image
-            src="/images/pages/event/documentation/Row 3 & 4.png"
+            src="/images/pages/event/documentation/Row-3-&-4.png"
             alt="Documentation row 3 and 4"
             fill
             className="object-cover transition-transform duration-300 ease-out will-change-transform group-hover:scale-[1.05]"

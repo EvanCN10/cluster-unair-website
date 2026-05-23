@@ -156,8 +156,8 @@ const Navbar = () => {
       <Link href="/" onClick={onAboutClick} className="cursor-pointer">
         <div className="flex justify-start items-center gap-3 xl:gap-4">
           <img
-            className="w-14.5 h-13.25"
-            src="./icons/cluster-icon.png"
+            className="w-13.25 h-13.25"
+            src="./icons/cluster-icon.avif"
             alt="Cluster icon"
           />
           <div className="justify-start text-white font-normal italic font-['Lora'] hidden sm:block whitespace-nowrap max-w-[220px] xl:text-sm xl:max-w-none xl:overflow-visible xl:text-clip">
@@ -353,7 +353,7 @@ const Navbar = () => {
                   <div className="flex items-center gap-3">
                     <img
                       className="w-10 h-10"
-                      src="./icons/cluster-icon.png"
+                      src="./icons/cluster-icon.avif"
                       alt="Cluster icon"
                     />
                     <div className="text-white text-sm font-normal italic font-['Lora']">
