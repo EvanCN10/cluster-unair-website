@@ -80,7 +80,7 @@ const OurServicesSection = () => {
               <div
                 key={service.id}
                 id={cardId}
-                className="relative flex flex-col p-6 bg-pink-950/90 rounded-3xl shadow-[0px_3.55px_13.31px_0px_rgba(251,232,232,0.25)] outline-2 -outline-offset-[0.89px] outline-white/50 backdrop-blur-[1.33px] gap-4 overflow-hidden h-full scroll-mt-28 transform-gpu transition-transform duration-300 ease-out"
+                className="relative flex flex-col p-6 bg-pink-950/90 rounded-3xl shadow-[0px_3.55px_13.31px_0px_rgba(251,232,232,0.25)] outline-2 -outline-offset-[0.89px] outline-white/50 gap-4 overflow-hidden h-full scroll-mt-28 transform-gpu transition-transform duration-300 ease-out"
               >
 
                 {/* Top shimmer line */}
@@ -136,6 +136,7 @@ const OurServicesSection = () => {
                     src={service.photo}
                     alt={service.title}
                     fill
+                    sizes={service.id <= 2 ? "160px" : "(max-width: 768px) calc(100vw - 80px), calc((100vw - 144px) / 3)"}
                     className={service.id <= 2 ? "object-contain scale-110" : "object-cover"}
                   />
                 </div>

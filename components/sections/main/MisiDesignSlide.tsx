@@ -18,8 +18,9 @@ const MisiDesignSlide = () => {
           <div className="mt-6 sm:mt-8 w-full grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 xl:gap-10 items-start">
             <div className="flex flex-col items-center text-center">
               <LightboxImage
-                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl"
                 src="/images/pages/main/misi-photo-1.png"
+                sizes="(max-width: 640px) 144px, 220px"
                 alt=""
               />
               <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
@@ -30,8 +31,9 @@ const MisiDesignSlide = () => {
 
             <div className="flex flex-col items-center text-center">
               <LightboxImage
-                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl"
                 src="/images/pages/main/misi-photo-2.png"
+                sizes="(max-width: 640px) 144px, 220px"
                 alt=""
               />
               <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
@@ -42,8 +44,9 @@ const MisiDesignSlide = () => {
 
             <div className="flex flex-col items-center text-center col-span-2 xl:col-span-1">
               <LightboxImage
-                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl"
                 src="/images/pages/main/misi-photo-3.png"
+                sizes="(max-width: 640px) 144px, 220px"
                 alt=""
               />
               <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">

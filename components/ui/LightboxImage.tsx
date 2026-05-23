@@ -1,28 +1,33 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-type LightboxImageProps = Omit<
-  React.ImgHTMLAttributes<HTMLImageElement>,
-  "onClick" | "role"
->;
+type LightboxImageProps = {
+  src: string;
+  alt?: string;
+  /** Applied to the wrapper div — include size, rounded, border, position classes here */
+  className?: string;
+  sizes?: string;
+};
 
 const LightboxImage = ({
-  className,
+  src,
   alt = "",
-  ...props
+  className,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
 }: LightboxImageProps) => {
   const [open, setOpen] = React.useState(false);
 
   return (
     <>
-      <img
-        {...props}
-        alt={alt}
-        className={cn("cursor-pointer", className)}
+      <div
+        className={cn("relative overflow-hidden cursor-pointer", className)}
         onClick={() => setOpen(true)}
-      />
+      >
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+      </div>
 
       {open ? (
         <div
@@ -31,11 +36,9 @@ const LightboxImage = ({
           aria-modal="true"
           onClick={() => setOpen(false)}
         >
-          <img
-            {...props}
-            alt={alt}
-            className="max-h-[90vh] max-w-[90vw] object-contain"
-          />
+          <div className="relative max-h-[90vh] max-w-[90vw] w-[90vw] h-[90vh]">
+            <Image src={src} alt={alt} fill sizes="90vw" className="object-contain" />
+          </div>
         </div>
       ) : null}
     </>

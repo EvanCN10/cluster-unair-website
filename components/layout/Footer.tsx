@@ -9,7 +9,7 @@ const Footer = () => {
     <div
       className="w-full h-auto flex flex-col justify-start items-center gap-12 overflow-hidden bg-cover bg-center px-6 py-12 sm:px-8 md:px-10 xl:h-[508.96px] xl:justify-center xl:gap-20 xl:px-12.75 xl:py-8.25 z-12 relative"
       style={{
-        backgroundImage: "url('/background/footer-bg.jpg')",
+        backgroundImage: "url('/background/footer-bg.avif')",
       }}
     >
       <div className="self-stretch grid grid-cols-1 items-start gap-12 sm:grid-cols-2 sm:gap-14 xl:flex xl:justify-center xl:items-center xl:gap-20">
@@ -17,7 +17,7 @@ const Footer = () => {
           <div className="self-stretch inline-flex justify-center sm:justify-start items-center gap-5">
             <img
               className="w-24 h-24 relative rounded-2xl border-2 border-black/10"
-              src="/icons/cluster-icon.png"
+              src="/icons/cluster-icon.avif"
               alt="Cluster"
             />
             <div className="inline-flex flex-col justify-start items-start">
@@ -163,7 +163,7 @@ const Footer = () => {
           <div className="self-stretch pb-5 bg-zinc-900 rounded-xl outline-1 outline-offset-[-1.13px] outline-black/10 flex flex-col justify-start items-center gap-5 overflow-hidden">
             <img
               className="self-stretch h-40 relative border-b border-black/10 object-cover"
-              src="/background/location-map.png"
+              src="/background/location-map.avif"
               alt="Location map"
             />
             <ButtonLink
@@ -193,7 +193,7 @@ const Footer = () => {
             <div className="flex justify-start items-center gap-9">
               <img
                 className="h-10 sm:h-12 w-auto max-w-60"
-                src="/icons/logo-unair-gabungan.png"
+                src="/icons/logo-unair-gabungan.avif"
                 alt="Universitas Airlangga"
               />
             </div>
