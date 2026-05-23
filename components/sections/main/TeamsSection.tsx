@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import TeamsCarousel from "@/components/ui/TeamsCarousel";
 import LightboxImage from "@/components/ui/LightboxImage";
 
@@ -22,7 +23,7 @@ const TeamSlide = ({
       <div className="w-full lg:flex-1 lg:min-w-0 flex flex-col items-center lg:items-start text-center lg:text-left">
         <div className="w-16 h-24 pb-7 flex flex-col justify-start items-center lg:items-start">
           <div className="w-16 h-16 bg-pink-950/50 rounded-2xl shadow-[0px_7.119999885559082px_21.360000610351562px_0px_rgba(0,0,0,0.20)] border border-white/20 flex items-center justify-center">
-            <img className="w-12 h-10" src={logoSrc} alt={logoAlt} />
+            <Image className="w-12 h-10" src={logoSrc} alt={logoAlt} width={48} height={40} />
           </div>
         </div>
 
@@ -39,8 +40,9 @@ const TeamSlide = ({
 
       <div className="w-full max-w-[456px] lg:w-[456px] lg:h-[458px] aspect-square lg:aspect-auto bg-gradient-to-bl from-pink-950/50 via-pink-600/50 to-pink-950/50 rounded-2xl shadow-[0px_3.559999942779541px_3.559999942779541px_0px_rgba(0,0,0,0.25)] overflow-hidden flex items-center justify-center p-4 sm:p-6 lg:p-0 relative">
         <LightboxImage
-          className="w-full h-full rounded-[9px] object-cover border border-black/25 lg:absolute lg:h-[427px] lg:w-[427px]"
+          className="w-full h-full rounded-[9px] border border-black/25 lg:absolute lg:h-[427px] lg:w-[427px]"
           src={logoImg}
+          sizes="(max-width: 1024px) min(100vw, 456px), 427px"
           alt="Team"
         />
       </div>

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const OurServicesHero = () => {
   return (
-    <section className="relative w-full min-h-screen flex flex-col overflow-hidden">
+    <section className="relative w-full min-h-screen xl:min-h-0 xl:h-auto flex flex-col overflow-hidden">
       {/* Radial vignette gradient */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
@@ -37,8 +37,8 @@ const OurServicesHero = () => {
         </div>
       </div>
 
-      {/* Spacer pushes photo to bottom */}
-      <div className="flex-1" />
+      {/* Spacer pushes photo to bottom; capped on xl so large monitors don't get a huge gap */}
+      <div className="flex-1 xl:flex-none xl:h-12" />
 
       {/* Team photo card */}
       <div className="relative z-10 w-full px-4 sm:px-10 md:px-20 lg:px-33.75">
@@ -49,6 +49,7 @@ const OurServicesHero = () => {
             src="/images/pages/ourservices/ourservice_hero.jpeg"
             alt="Cluster team"
             fill
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 80px), (max-width: 1024px) calc(100vw - 160px), calc(100vw - 270px)"
             className="object-cover object-center"
             priority
           />
