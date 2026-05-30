@@ -10,7 +10,7 @@ const Footer = () => {
     <div
       className="w-full h-auto flex flex-col justify-start items-center gap-12 overflow-hidden bg-cover bg-center px-6 py-12 sm:px-8 md:px-10 xl:h-[508.96px] xl:justify-center xl:gap-20 xl:px-12.75 xl:py-8.25 z-12 relative"
       style={{
-        backgroundImage: "url('/background/footer-bg.jpg')",
+        backgroundImage: "url('/background/footer-bg.avif')",
       }}
     >
       <div className="self-stretch grid grid-cols-1 items-start gap-12 sm:grid-cols-2 sm:gap-14 xl:flex xl:justify-center xl:items-center xl:gap-20">

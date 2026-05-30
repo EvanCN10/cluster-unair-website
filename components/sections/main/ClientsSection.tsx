@@ -4,40 +4,40 @@ import ScrollCountUp from "@/components/ui/ScrollCountUp";
 
 const CLIENT_LOGOS = [
   {
-    src: "/images/pages/main/client-logo/Logo_Trans7 1.png",
-    className: "h-8 w-auto sm:h-10 md:h-12 xl:w-40 xl:h-12",
+    src: "/images/pages/main/client-logo/Logo_Trans7 1.avif",
+    className: "h-8 w-auto sm:h-10 md:h-12 xl:h-12",
   },
   {
-    src: "/images/pages/main/client-logo/BPJS_Ketenagakerjaan_logo.svg 1.png",
-    className: "h-8 w-auto sm:h-10 md:h-12 xl:w-56 xl:h-12",
+    src: "/images/pages/main/client-logo/BPJS_Ketenagakerjaan_logo.svg 1.avif",
+    className: "h-8 w-auto sm:h-10 md:h-12 xl:h-12",
   },
   {
-    src: "/images/pages/main/client-logo/Logo_PLN 1.png",
-    className: "h-16 w-auto sm:h-20 md:h-28 xl:w-24 xl:h-36",
+    src: "/images/pages/main/client-logo/Logo_PLN 1.avif",
+    className: "h-16 w-auto sm:h-20 md:h-28 xl:h-36",
   },
   {
-    src: "/images/pages/main/client-logo/Logo_PAM 1.png",
-    className: "h-12 w-auto sm:h-14 md:h-16 xl:w-24 xl:h-24",
+    src: "/images/pages/main/client-logo/Logo_PAM 1.avif",
+    className: "h-12 w-auto sm:h-14 md:h-16 xl:h-24",
   },
   {
-    src: "/images/pages/main/client-logo/Bappeda Surabaya 1.png",
-    className: "h-14 w-auto sm:h-16 md:h-20 xl:w-40 xl:h-40",
+    src: "/images/pages/main/client-logo/Bappeda Surabaya 1.avif",
+    className: "h-14 w-auto sm:h-16 md:h-20 xl:h-40",
   },
   {
-    src: "/images/pages/main/client-logo/image_8.png",
-    className: "h-14 w-auto sm:h-16 md:h-20 xl:w-36 xl:h-36",
+    src: "/images/pages/main/client-logo/image_8.avif",
+    className: "h-14 w-auto sm:h-16 md:h-20 xl:h-36",
   },
   {
-    src: "/images/pages/main/client-logo/image_9.png",
-    className: "h-12 w-auto sm:h-14 md:h-16 xl:w-28 xl:h-28",
+    src: "/images/pages/main/client-logo/image_9.avif",
+    className: "h-12 w-auto sm:h-14 md:h-16 xl:h-28",
   },
   {
-    src: "/images/pages/main/client-logo/image_10.png",
-    className: "h-14 w-auto sm:h-16 md:h-20 xl:w-36 xl:h-36",
+    src: "/images/pages/main/client-logo/image_10.avif",
+    className: "h-14 w-auto sm:h-16 md:h-20 xl:h-36",
   },
   {
-    src: "/images/pages/main/client-logo/image_11.png",
-    className: "h-14 w-auto sm:h-16 md:h-20 xl:w-32 xl:h-36",
+    src: "/images/pages/main/client-logo/image_11.avif",
+    className: "h-14 w-auto sm:h-16 md:h-20 xl:h-36",
   },
 ] as const;
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
-    <main className="bg-[url('/background/main-bg.png')] bg-cover bg-center">
+    <main className="bg-[url('/background/main-bg.avif')] bg-cover bg-center">
       <ScrollSection className="relative z-10 flex justify-center">
         <EventHero />
       </ScrollSection>
