@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://clusterunair.com/sitemap.xml',
+    sitemap: 'https://www.clusterunair.com/sitemap.xml',
   }
 }
