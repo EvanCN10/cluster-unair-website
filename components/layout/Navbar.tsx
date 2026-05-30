@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -155,11 +156,15 @@ const Navbar = () => {
       <div className="w-[min(1400px,calc(100%-2rem))] h-18 bg-red-950/30 rounded-[1567.88px] outline-[1.57px] outline-offset-[-1.57px] outline-white/10 flex items-center justify-between fixed mt-4 z-50 backdrop-blur-sm gap-8 px-4 xl:px-5">
       <Link href="/" onClick={onAboutClick} className="cursor-pointer">
         <div className="flex justify-start items-center gap-3 xl:gap-4">
-          <img
-            className="w-14.5 h-13.25"
-            src="./icons/cluster-icon.png"
-            alt="Cluster icon"
-          />
+          <div className="w-14 h-13 relative">
+            <Image
+              className="object-contain"
+              src="/icons/cluster-icon.png"
+              alt="Cluster icon"
+              fill
+              sizes="56px"
+            />
+          </div>
           <div className="justify-start text-white font-normal italic font-['Lora'] hidden sm:block whitespace-nowrap max-w-[220px] xl:text-sm xl:max-w-none xl:overflow-visible xl:text-clip">
             Club of Statistician and Surveyor
           </div>
@@ -351,11 +356,15 @@ const Navbar = () => {
               <div className="h-full flex flex-col">
                 <div className="h-18 px-5 flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-3">
-                    <img
-                      className="w-10 h-10"
-                      src="./icons/cluster-icon.png"
-                      alt="Cluster icon"
-                    />
+                    <div className="w-10 h-10 relative">
+                      <Image
+                        className="object-contain"
+                        src="/icons/cluster-icon.png"
+                        alt="Cluster icon"
+                        fill
+                        sizes="40px"
+                      />
+                    </div>
                     <div className="text-white text-sm font-normal italic font-['Lora']">
                       Menu
                     </div>

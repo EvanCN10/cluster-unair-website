@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Montserrat, League_Spartan, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -25,12 +24,6 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
   variable: "--font-body",
 });
-
-export const metadata: Metadata = {
-  title: "Cluster HIMASTA Unair",
-  description:
-    "Data Analysis, Consultation & Survey Services by Cluster HIMASTA Unair",
-};
 
 export default function RootLayout({
   children,

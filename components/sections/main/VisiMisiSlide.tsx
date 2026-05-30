@@ -26,9 +26,10 @@ const VisiMisiSlide = () => {
 
           <div className="w-full flex justify-center xl:justify-end">
             <LightboxImage
-              className="w-full max-w-70 sm:max-w-85 md:max-w-95 xl:w-112.25 xl:max-w-none rounded-3xl object-cover"
+              className="w-full max-w-70 sm:max-w-85 md:max-w-95 xl:w-112.25 xl:max-w-none rounded-3xl aspect-[449/321]"
               src="/images/pages/main/visi-photo.png"
-              alt=""
+              sizes="(max-width: 640px) 280px, (max-width: 768px) 340px, (max-width: 1024px) 380px, 449px"
+              alt="visi photo"
             />
           </div>
         </div>

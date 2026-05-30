@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import EventHero from "@/components/sections/events/EventHero";
 import EventActivitiesSection from "@/components/sections/events/EventActivitiesSection";
 import DocumentationSection from "@/components/sections/events/DocumentationSection";
 import ScrollSection from "@/components/ui/ScrollSection";
+
+export const metadata: Metadata = {
+  title: "Event & Kegiatan | Cluster HIMASTA UNAIR",
+  description: "Dokumentasi kegiatan dan event yang diselenggarakan oleh Cluster HIMASTA Universitas Airlangga.",
+};
 
 export default function EventsPage() {
   return (
