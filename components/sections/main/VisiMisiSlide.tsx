@@ -29,7 +29,7 @@ const VisiMisiSlide = () => {
               className="w-full max-w-70 sm:max-w-85 md:max-w-95 xl:w-112.25 xl:max-w-none rounded-3xl aspect-[449/321]"
               src="/images/pages/main/visi-photo.png"
               sizes="(max-width: 640px) 280px, (max-width: 768px) 340px, (max-width: 1024px) 380px, 449px"
-              alt=""
+              alt="visi photo"
             />
           </div>
         </div>

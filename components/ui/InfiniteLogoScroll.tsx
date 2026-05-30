@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
@@ -229,14 +230,17 @@ const InfiniteLogoScroll = ({
           )}
         >
           {logos.map((logo) => (
-            <img
-              key={logo.src}
-              src={logo.src}
-              alt={logo.alt ?? ""}
-              className={cn("shrink-0", logo.className)}
-              draggable={false}
-              loading="lazy"
-            />
+            <div key={logo.src} className={cn("relative shrink-0 flex items-center justify-center", logo.className)}>
+              <Image
+                src={logo.src}
+                alt={logo.alt ?? ""}
+                draggable={false}
+                loading="lazy"
+                width={200}
+                height={100}
+                style={{ width: "auto", height: "100%" }}
+              />
+            </div>
           ))}
         </div>
 
@@ -250,14 +254,17 @@ const InfiniteLogoScroll = ({
           )}
         >
           {logos.map((logo) => (
-            <img
-              key={`dup:${logo.src}`}
-              src={logo.src}
-              alt=""
-              className={cn("shrink-0", logo.className)}
-              draggable={false}
-              loading="lazy"
-            />
+            <div key={`dup:${logo.src}`} className={cn("relative shrink-0 flex items-center justify-center", logo.className)}>
+              <Image
+                src={logo.src}
+                alt=""
+                draggable={false}
+                loading="lazy"
+                width={200}
+                height={100}
+                style={{ width: "auto", height: "100%" }}
+              />
+            </div>
           ))}
         </div>
       </div>

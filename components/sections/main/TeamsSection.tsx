@@ -22,8 +22,8 @@ const TeamSlide = ({
     <div className="w-full h-full flex flex-col lg:flex-row items-center lg:items-center xl:items-start justify-start gap-8 lg:gap-11">
       <div className="w-full lg:flex-1 lg:min-w-0 flex flex-col items-center lg:items-start text-center lg:text-left">
         <div className="w-16 h-24 pb-7 flex flex-col justify-start items-center lg:items-start">
-          <div className="w-16 h-16 bg-pink-950/50 rounded-2xl shadow-[0px_7.119999885559082px_21.360000610351562px_0px_rgba(0,0,0,0.20)] border border-white/20 flex items-center justify-center">
-            <Image className="w-12 h-10" src={logoSrc} alt={logoAlt} width={48} height={40} />
+          <div className="w-16 h-16 bg-pink-950/50 rounded-2xl shadow-[0px_7.119999885559082px_21.360000610351562px_0px_rgba(0,0,0,0.20)] border border-white/20 flex items-center justify-center relative">
+            <Image className="w-12 h-10 object-contain" src={logoSrc} alt={logoAlt} width={48} height={40} />
           </div>
         </div>
 

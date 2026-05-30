@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { MotionConfig, motion } from "framer-motion";
 
 const ICON_FLOAT_DURATION = 4.2;
@@ -42,11 +43,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="hidden lg:block absolute left-86.75 top-[599.34px] pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/icon-sigma.svg"
-              alt=""
-              className="w-40 h-40 p-3 origin-top-left rotate-[-10deg] bg-orange-200/0 inline-flex justify-start items-center gap-3"
-            />
+            <div className="w-40 h-40 p-3 origin-top-left rotate-[-10deg] bg-orange-200/0 inline-flex justify-start items-center gap-3 relative">
+              <Image src="/images/pages/main/hero-icons/icon-sigma.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -54,11 +53,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="hidden lg:block absolute right-86.75 top-143.5 pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/icon-piechart.svg"
-              alt=""
-              className="w-38 h-40 origin-top-left rotate-10 bg-orange-200/0 overflow-hidden"
-            />
+            <div className="w-38 h-40 origin-top-left rotate-10 bg-orange-200/0 overflow-hidden relative">
+              <Image src="/images/pages/main/hero-icons/icon-piechart.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -66,11 +63,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="hidden lg:block absolute left-38.25 top-[549.70px] pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/icon-chart.svg"
-              alt=""
-              className="w-36 h-36 origin-top-left bg-orange-200/0 overflow-hidden"
-            />
+            <div className="w-36 h-36 origin-top-left bg-orange-200/0 overflow-hidden relative">
+              <Image src="/images/pages/main/hero-icons/icon-chart.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -78,11 +73,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="hidden lg:block absolute right-38.25 top-[549.70px] pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/icon-table.svg"
-              alt=""
-              className="w-36 h-36 origin-top-left bg-orange-200/0 overflow-hidden"
-            />
+            <div className="w-36 h-36 origin-top-left bg-orange-200/0 overflow-hidden relative">
+              <Image src="/images/pages/main/hero-icons/icon-table.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
 
           {/* Small icons: always visible */}
@@ -91,11 +84,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="absolute left-4 top-[436.27px] pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/small-graph.svg"
-              alt=""
-              className="w-28 h-28 origin-top-left overflow-hidden"
-            />
+            <div className="w-28 h-28 origin-top-left overflow-hidden relative">
+              <Image src="/images/pages/main/hero-icons/small-graph.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -115,11 +106,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="absolute -left-4 top-[640.32px] pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/small-piechart.svg"
-              alt=""
-              className="w-20 h-16 origin-top-left inline-flex flex-col justify-center items-center"
-            />
+            <div className="w-20 h-16 origin-top-left inline-flex flex-col justify-center items-center relative">
+              <Image src="/images/pages/main/hero-icons/small-piechart.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -127,11 +116,9 @@ const HeroFloatingDecorations = () => {
             style={{ willChange: "transform" }}
             className="absolute -right-4 top-[617.86px] pointer-events-none"
           >
-            <img
-              src="/images/pages/main/hero-icons/small-sigma.svg"
-              alt=""
-              className="w-28 h-24 origin-top-left rotate-[-4.46deg] inline-flex flex-col justify-center items-center"
-            />
+            <div className="w-28 h-24 origin-top-left rotate-[-4.46deg] inline-flex flex-col justify-center items-center relative">
+              <Image src="/images/pages/main/hero-icons/small-sigma.svg" alt="" fill className="object-contain" />
+            </div>
           </motion.div>
         </div>
       </motion.div>

@@ -13,18 +13,18 @@ const HeroSection = () => {
 
         {/* Main Title */}
         <div className="relative z-10 flex flex-col items-center px-4 pt-28 sm:pt-32 md:pt-36 xl:pt-0">
-          <div className="w-full text-center text-orange-200 font-bold font-heading leading-[1.05] [text-shadow:0px_4px_4px_rgb(0_0_0/1.00)] text-4xl sm:text-5xl md:text-6xl xl:absolute xl:top-52.25 xl:left-1/2 xl:w-[min(1336px,100%)] xl:-translate-x-1/2">
+          <h1 className="w-full text-center text-orange-200 font-bold font-heading leading-[1.05] [text-shadow:0px_4px_4px_rgb(0_0_0/1.00)] text-4xl sm:text-5xl md:text-6xl xl:absolute xl:top-52.25 xl:left-1/2 xl:w-[min(1336px,100%)] xl:-translate-x-1/2">
             Data Analysis,
             <br />
             Consultation &amp; Survey Services
-          </div>
+          </h1>
 
           {/* Subtitle Description */}
-          <div className="mt-6 sm:mt-7 md:mt-8 w-full text-center text-orange-200 font-medium font-spartan [text-shadow:0px_0px_16px_rgb(0_0_0/0.75)] text-[18px] sm:text-xl md:text-2xl xl:mt-0 xl:absolute xl:top-89.5 xl:left-1/2 xl:w-[min(1008px,100%)] xl:-translate-x-1/2 xl:text-3xl">
+          <p className="mt-6 sm:mt-7 md:mt-8 w-full text-center text-orange-200 font-medium font-spartan [text-shadow:0px_0px_16px_rgb(0_0_0/0.75)] text-[18px] sm:text-xl md:text-2xl xl:mt-0 xl:absolute xl:top-89.5 xl:left-1/2 xl:w-[min(1008px,100%)] xl:-translate-x-1/2 xl:text-3xl">
             CLUSTER menyediakan layanan analisis data, konsultasi, dan survei
             profesional untuk membantu Anda mengubah data mentah menjadi wawasan
             yang bermakna.
-          </div>
+          </p>
 
           {/* Call-to-Action Button */}
           <Link

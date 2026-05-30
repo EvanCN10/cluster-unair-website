@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
 import { ButtonLink } from "../ui/Button";
 import Link from "next/link";
@@ -15,11 +16,15 @@ const Footer = () => {
       <div className="self-stretch grid grid-cols-1 items-start gap-12 sm:grid-cols-2 sm:gap-14 xl:flex xl:justify-center xl:items-center xl:gap-20">
         <div className="w-full self-stretch inline-flex flex-col justify-start items-center sm:items-start xl:w-96">
           <div className="self-stretch inline-flex justify-center sm:justify-start items-center gap-5">
-            <img
-              className="w-24 h-24 relative rounded-2xl border-2 border-black/10"
-              src="/icons/cluster-icon.avif"
-              alt="Cluster"
-            />
+            <div className="w-24 h-24 relative rounded-2xl border-2 border-black/10 overflow-hidden shrink-0">
+              <Image
+                className="object-cover"
+                src="/icons/cluster-icon.png"
+                alt="Cluster"
+                fill
+                sizes="96px"
+              />
+            </div>
             <div className="inline-flex flex-col justify-start items-start">
               <div className="self-stretch flex flex-col justify-start items-start">
                 <div className="self-stretch h-6 justify-center text-white text-[20.31px] font-semibold font-['Inter'] leading-6">
@@ -49,11 +54,9 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="cursor-pointer"
             >
-              <img
-                src="/icons/tiktok.svg"
-                alt="TikTok"
-                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-              />
+              <div className="w-10 h-10 xl:w-11 xl:h-11 relative opacity-90 transition-opacity hover:opacity-100">
+                <Image src="/icons/tiktok.svg" alt="TikTok" fill sizes="44px" />
+              </div>
             </Link>
             <Link
               href="https://x.com/Clusterunair"
@@ -61,11 +64,9 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="cursor-pointer"
             >
-              <img
-                src="/icons/twitter.svg"
-                alt="Twitter"
-                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-              />
+              <div className="w-10 h-10 xl:w-11 xl:h-11 relative opacity-90 transition-opacity hover:opacity-100">
+                <Image src="/icons/twitter.svg" alt="Twitter" fill sizes="44px" />
+              </div>
             </Link>
             <Link
               href="https://www.linkedin.com/company/cluster-universitas-airlangga/"
@@ -73,11 +74,9 @@ const Footer = () => {
               target="_blank"
               className="cursor-pointer"
             >
-              <img
-                src="/icons/linked-in.svg"
-                alt="LinkedIn"
-                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-              />
+              <div className="w-10 h-10 xl:w-11 xl:h-11 relative opacity-90 transition-opacity hover:opacity-100">
+                <Image src="/icons/linked-in.svg" alt="LinkedIn" fill sizes="44px" />
+              </div>
             </Link>
             <Link
               href="https://www.instagram.com/clusterunair?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
@@ -85,11 +84,9 @@ const Footer = () => {
               target="_blank"
               className="cursor-pointer"
             >
-              <img
-                src="/icons/instagram.svg"
-                alt="Instagram"
-                className="w-10 h-10 xl:w-11.25 xl:h-11.25 opacity-90 transition-opacity hover:opacity-100"
-              />
+              <div className="w-10 h-10 xl:w-11 xl:h-11 relative opacity-90 transition-opacity hover:opacity-100">
+                <Image src="/icons/instagram.svg" alt="Instagram" fill sizes="44px" />
+              </div>
             </Link>
           </div>
         </div>
@@ -161,11 +158,15 @@ const Footer = () => {
             </div>
           </div>
           <div className="self-stretch pb-5 bg-zinc-900 rounded-xl outline-1 outline-offset-[-1.13px] outline-black/10 flex flex-col justify-start items-center gap-5 overflow-hidden">
-            <img
-              className="self-stretch h-40 relative border-b border-black/10 object-cover"
-              src="/background/location-map.avif"
-              alt="Location map"
-            />
+            <div className="self-stretch h-40 relative border-b border-black/10 shrink-0">
+              <Image
+                className="object-cover"
+                src="/background/location-map.png"
+                alt="Location map"
+                fill
+                sizes="(max-width: 768px) 100vw, 30vw"
+              />
+            </div>
             <ButtonLink
               href="https://share.google/FNVmiALrx7Dbdqr0H"
               target="_blank"
@@ -191,11 +192,15 @@ const Footer = () => {
           </div>
           <div className="flex justify-start items-center gap-3.5">
             <div className="flex justify-start items-center gap-9">
-              <img
-                className="h-10 sm:h-12 w-auto max-w-60"
-                src="/icons/logo-unair-gabungan.avif"
-                alt="Universitas Airlangga"
-              />
+              <div className="h-10 sm:h-12 w-auto max-w-60 relative flex items-center shrink-0">
+                <Image
+                  src="/icons/logo-unair-gabungan.png"
+                  alt="Universitas Airlangga"
+                  width={240}
+                  height={48}
+                  style={{ width: "auto", height: "100%" }}
+                />
+              </div>
             </div>
           </div>
         </div>
