@@ -19,7 +19,7 @@ const Footer = () => {
             <div className="w-24 h-24 relative rounded-2xl border-2 border-black/10 overflow-hidden shrink-0">
               <Image
                 className="object-cover"
-                src="/icons/cluster-icon.png"
+                src="/icons/cluster-icon.avif"
                 alt="Cluster"
                 fill
                 sizes="96px"
@@ -161,7 +161,7 @@ const Footer = () => {
             <div className="self-stretch h-40 relative border-b border-black/10 shrink-0">
               <Image
                 className="object-cover"
-                src="/background/location-map.png"
+                src="/background/location-map.avif"
                 alt="Location map"
                 fill
                 sizes="(max-width: 768px) 100vw, 30vw"
@@ -194,7 +194,7 @@ const Footer = () => {
             <div className="flex justify-start items-center gap-9">
               <div className="h-10 sm:h-12 w-auto max-w-60 relative flex items-center shrink-0">
                 <Image
-                  src="/icons/logo-unair-gabungan.png"
+                  src="/icons/logo-unair-gabungan.avif"
                   alt="Universitas Airlangga"
                   width={240}
                   height={48}

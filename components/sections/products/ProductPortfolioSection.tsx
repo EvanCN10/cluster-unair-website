@@ -76,12 +76,10 @@ const ProductCard = ({ product }: { product: Product }) => {
         </div>
       </div>
 
-      <div className="self-stretch h-24 relative">
-        <div className="w-full absolute left-0 top-[-0.61px] flex flex-col items-start">
-          <p className="w-full h-full text-white/70 text-[18px] lg:text-sm font-spartan leading-6">
-            {product.description}
-          </p>
-        </div>
+      <div className="self-stretch mb-4">
+        <p className="w-full text-white/70 text-[18px] lg:text-sm font-spartan leading-6">
+          {product.description}
+        </p>
       </div>
 
       <div className="self-stretch pb-8 flex flex-col items-start mt-2 md:mt-8 xl:mt-0">

@@ -2,15 +2,21 @@ import HeroSection from "@/components/sections/main/HeroSection";
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import mainBg from "@/public/background/main-bg.png";
 import ClientsSection from "@/components/sections/main/ClientsSection";
 import VisiMisiSection from "@/components/sections/main/VisiMisiSection";
 import TeamsSection from "@/components/sections/main/TeamsSection";
 import ScrollSection from "@/components/ui/ScrollSection";
 
 export const metadata: Metadata = {
-  title: "Beranda | Cluster HIMASTA UNAIR",
-  description: "Selamat datang di website resmi Cluster HIMASTA Universitas Airlangga. Kami menyediakan jasa analisis data, konsultasi, dan survei.",
+  title: "Jasa Analisis Data, Konsultasi & Survei Profesional",
+  description:
+    "Cluster HIMASTA UNAIR menyediakan jasa analisis data, olah data statistik, konsultasi, dan survei profesional. Partner terpercaya untuk riset akademik, skripsi, tesis, dan kebutuhan bisnis di Surabaya.",
+  alternates: {
+    canonical: "https://www.clusterunair.com",
+  },
+  openGraph: {
+    url: "https://www.clusterunair.com",
+  },
 };
 
 const Home = () => {
@@ -19,10 +25,8 @@ const Home = () => {
       {/* Background Image */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
-          src={mainBg}
+          src="/background/main-bg.avif"
           alt="main-background"
-          placeholder="blur"
-          quality={100}
           fill
           priority
           sizes="100vw"

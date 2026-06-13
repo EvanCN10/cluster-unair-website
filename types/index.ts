@@ -14,7 +14,6 @@ export type ServiceItem = {
   title: string
   description: string
   icon: string
-  startPrice: string
   badges: string[]
   photo: string
 }
