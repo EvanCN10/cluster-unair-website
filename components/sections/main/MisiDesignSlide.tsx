@@ -15,14 +15,15 @@ const MisiDesignSlide = () => {
             </div>
           </div>
 
-          <div className="mt-6 sm:mt-8 w-full grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 xl:gap-10 items-start">
+          <div className="mt-8 sm:mt-12 w-full grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 xl:gap-12 items-start">
             <div className="flex flex-col items-center text-center">
               <LightboxImage
-                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                className="w-full max-w-56 h-36 sm:max-w-64 sm:h-40 xl:max-w-72 xl:h-48 rounded-3xl"
                 src="/images/pages/main/misi-photo-1.png"
+                sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
                 alt=""
               />
-              <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
+              <div className="mt-4 sm:mt-5 text-white font-normal font-spartan leading-snug text-base sm:text-lg xl:text-xl">
                 Memahami beragam kebutuhan pelanggan agar memberikan pelayanan
                 yang tepat dan berkualitas.
               </div>
@@ -30,23 +31,25 @@ const MisiDesignSlide = () => {
 
             <div className="flex flex-col items-center text-center">
               <LightboxImage
-                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                className="w-full max-w-56 h-36 sm:max-w-64 sm:h-40 xl:max-w-72 xl:h-48 rounded-3xl"
                 src="/images/pages/main/misi-photo-2.png"
+                sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
                 alt=""
               />
-              <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
+              <div className="mt-4 sm:mt-5 text-white font-normal font-spartan leading-snug text-base sm:text-lg xl:text-xl">
                 Mengembangkan sdm yang kompeten dan lingkungan internal yang
                 baik.
               </div>
             </div>
 
-            <div className="flex flex-col items-center text-center col-span-2 xl:col-span-1">
+            <div className="flex flex-col items-center text-center">
               <LightboxImage
-                className="w-full max-w-36 h-24 sm:max-w-55 sm:h-36 rounded-3xl object-cover"
+                className="w-full max-w-56 h-36 sm:max-w-64 sm:h-40 xl:max-w-72 xl:h-48 rounded-3xl"
                 src="/images/pages/main/misi-photo-3.png"
+                sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
                 alt=""
               />
-              <div className="mt-3 sm:mt-4 text-white font-normal font-spartan leading-snug text-sm sm:text-lg xl:text-xl">
+              <div className="mt-4 sm:mt-5 text-white font-normal font-spartan leading-snug text-base sm:text-lg xl:text-xl">
                 Melakukan pemasaran yang baik guna menjangkau target pasar yang
                 lebih banyak.
               </div>

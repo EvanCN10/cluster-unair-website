@@ -159,7 +159,7 @@ const Navbar = () => {
           <div className="w-14 h-13 relative">
             <Image
               className="object-contain"
-              src="/icons/cluster-icon.png"
+              src="/icons/cluster-icon.avif"
               alt="Cluster icon"
               fill
               sizes="56px"
@@ -359,7 +359,7 @@ const Navbar = () => {
                     <div className="w-10 h-10 relative">
                       <Image
                         className="object-contain"
-                        src="/icons/cluster-icon.png"
+                        src="/icons/cluster-icon.avif"
                         alt="Cluster icon"
                         fill
                         sizes="40px"

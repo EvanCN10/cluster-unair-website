@@ -8,15 +8,22 @@ import CTASection from "@/components/sections/ourservices/CTASection";
 import ScrollSection from "@/components/ui/ScrollSection";
 
 export const metadata: Metadata = {
-  title: "Layanan Kami | Cluster HIMASTA UNAIR",
-  description: "Layanan konsultasi data, analisis statistik, dan survei oleh Cluster HIMASTA Universitas Airlangga.",
+  title: "Layanan Analisis Data, Konsultasi & Survei",
+  description:
+    "Layanan jasa analisis data, olah data SPSS, konsultasi statistik, dan survei profesional oleh Cluster HIMASTA Universitas Airlangga. Output terstruktur, siap presentasi.",
+  alternates: {
+    canonical: "https://www.clusterunair.com/ourservices",
+  },
+  openGraph: {
+    url: "https://www.clusterunair.com/ourservices",
+  },
 };
 
 const OurServicesPage = () => {
   return (
     <main
       className="relative bg-background bg-cover bg-top bg-no-repeat"
-      style={{ backgroundImage: "url('/background/main-bg.png')" }}
+      style={{ backgroundImage: "url('/background/main-bg.avif')" }}
     >
       <ScrollSection fadeOut={false} className="relative z-10 flex justify-center">
         <OurServicesHero />

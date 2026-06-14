@@ -40,8 +40,9 @@ const TeamSlide = ({
 
       <div className="w-full max-w-[456px] lg:w-[456px] lg:h-[458px] aspect-square lg:aspect-auto bg-gradient-to-bl from-pink-950/50 via-pink-600/50 to-pink-950/50 rounded-2xl shadow-[0px_3.559999942779541px_3.559999942779541px_0px_rgba(0,0,0,0.25)] overflow-hidden flex items-center justify-center p-4 sm:p-6 lg:p-0 relative">
         <LightboxImage
-          className="w-full h-full rounded-[9px] object-cover border border-black/25 lg:absolute lg:h-[427px] lg:w-[427px]"
+          className="w-full h-full rounded-[9px] border border-black/25 lg:absolute lg:h-[427px] lg:w-[427px]"
           src={logoImg}
+          sizes="(max-width: 1024px) min(100vw, 456px), 427px"
           alt="Team"
         />
       </div>

@@ -72,8 +72,8 @@ const VisiMisiCarousel = ({ children }: VisiMisiCarouselProps) => {
       </motion.button>
 
       {/* Card */}
-      <div className="relative w-full md:flex-1 md:min-w-0 h-150 sm:h-140 md:h-130 overflow-hidden bg-linear-to-br from-black/20 via-rose-950/0 to-black/20 rounded-lg shadow-[0px_21.671974182128906px_54.17993927001953px_0px_rgba(0,0,0,0.50),inset_0px_1px_0px_1px_rgba(0,0,0,0.25)] outline-solid outline-2 outline-offset-[-1.08px] outline-white/10 backdrop-blur-[2.50px] xl:w-[1068.43px] xl:h-[529.88px]">
-        <AnimatePresence initial={false} custom={direction} mode="wait">
+      <div className="relative w-full md:flex-1 md:min-w-0 h-[1000px] sm:h-[1050px] md:h-[600px] xl:h-[530px] overflow-hidden bg-linear-to-br from-black/20 via-rose-950/0 to-black/20 rounded-lg shadow-[0px_21.671974182128906px_54.17993927001953px_0px_rgba(0,0,0,0.50),inset_0px_1px_0px_1px_rgba(0,0,0,0.25)] outline-solid outline-2 outline-offset-[-1.08px] outline-white/10 backdrop-blur-[2.50px]">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={activeIndex}
             custom={direction}
@@ -85,9 +85,9 @@ const VisiMisiCarousel = ({ children }: VisiMisiCarouselProps) => {
               x: { type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.38 },
               opacity: { type: "tween", ease: "easeOut", duration: 0.28 },
             }}
-            className="w-full h-full"
+            className="w-full h-full flex flex-col"
           >
-            <div className="w-full h-full overflow-x-hidden overflow-y-auto">
+            <div className="w-full flex-1 overflow-hidden">
               {slides[activeIndex] ?? null}
             </div>
           </motion.div>

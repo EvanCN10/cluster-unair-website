@@ -5,13 +5,20 @@ import DocumentationSection from "@/components/sections/events/DocumentationSect
 import ScrollSection from "@/components/ui/ScrollSection";
 
 export const metadata: Metadata = {
-  title: "Event & Kegiatan | Cluster HIMASTA UNAIR",
-  description: "Dokumentasi kegiatan dan event yang diselenggarakan oleh Cluster HIMASTA Universitas Airlangga.",
+  title: "Event & Kegiatan — Workshop Olah Data, Studi Banding",
+  description:
+    "Event dan kegiatan Cluster HIMASTA UNAIR: Workshop Olah Data, Visit Company, Studi Banding, dan Cluster Innovation Forum. Ikuti acara data science terbaru kami.",
+  alternates: {
+    canonical: "https://www.clusterunair.com/events",
+  },
+  openGraph: {
+    url: "https://www.clusterunair.com/events",
+  },
 };
 
 export default function EventsPage() {
   return (
-    <main className="bg-[url('/background/main-bg.png')] bg-cover bg-center">
+    <main className="bg-[url('/background/main-bg.avif')] bg-cover bg-center">
       <ScrollSection className="relative z-10 flex justify-center">
         <EventHero />
       </ScrollSection>

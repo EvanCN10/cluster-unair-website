@@ -30,4 +30,14 @@ export const testimonials: TestimonialItem[] = [
     quote: "alhamdulillah dibantuin banyak bgt sama kak nashwa dan tim 🙏🙏 dari analisis sampe grafik juga dibantu, memudahkan banget buat aku yg hectic gini jadwalnya. makasih banyak kak",
     name: "Kak RA",
   },
+    {
+    id: 6,
+    quote: "Terimakasih ya kak sudah bantuin saya ngerjain tugas yang susah dipahamin (menurut saya pribadi wkwk)....  Alhamdulillah dapat respon baik dari pak dosen “👍” Next time bantuin lagi ya kak 😊",
+    name: "Kak AN",
+  },
+  {
+    id: 7,
+    quote: "Pelayanan yang diberikan oleh tim cluster sangat memuaskan dengan admin yang bersedia menjelaskan hasil analisis yang diolah sehingga memudahkan untuk di pahami.",
+    name: "Kak LU",
+  },
 ];

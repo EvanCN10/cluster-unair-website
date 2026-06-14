@@ -10,7 +10,7 @@ const Footer = () => {
     <div
       className="w-full h-auto flex flex-col justify-start items-center gap-12 overflow-hidden bg-cover bg-center px-6 py-12 sm:px-8 md:px-10 xl:h-[508.96px] xl:justify-center xl:gap-20 xl:px-12.75 xl:py-8.25 z-12 relative"
       style={{
-        backgroundImage: "url('/background/footer-bg.jpg')",
+        backgroundImage: "url('/background/footer-bg.avif')",
       }}
     >
       <div className="self-stretch grid grid-cols-1 items-start gap-12 sm:grid-cols-2 sm:gap-14 xl:flex xl:justify-center xl:items-center xl:gap-20">
@@ -19,7 +19,7 @@ const Footer = () => {
             <div className="w-24 h-24 relative rounded-2xl border-2 border-black/10 overflow-hidden shrink-0">
               <Image
                 className="object-cover"
-                src="/icons/cluster-icon.png"
+                src="/icons/cluster-icon.avif"
                 alt="Cluster"
                 fill
                 sizes="96px"
@@ -161,7 +161,7 @@ const Footer = () => {
             <div className="self-stretch h-40 relative border-b border-black/10 shrink-0">
               <Image
                 className="object-cover"
-                src="/background/location-map.png"
+                src="/background/location-map.avif"
                 alt="Location map"
                 fill
                 sizes="(max-width: 768px) 100vw, 30vw"
@@ -194,7 +194,7 @@ const Footer = () => {
             <div className="flex justify-start items-center gap-9">
               <div className="h-10 sm:h-12 w-auto max-w-60 relative flex items-center shrink-0">
                 <Image
-                  src="/icons/logo-unair-gabungan.png"
+                  src="/icons/logo-unair-gabungan.avif"
                   alt="Universitas Airlangga"
                   width={240}
                   height={48}

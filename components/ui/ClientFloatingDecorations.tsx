@@ -36,7 +36,7 @@ const ClientFloatingDecorations = () => {
           src="/images/pages/main/graph-bullet.svg"
           alt=""
           style={{ willChange: "transform" }}
-          className="hidden xl:block -left-4 top-[580.65px] absolute"
+          className="hidden lg:block -left-4 top-[580.65px] absolute"
         />
 
         <motion.img
@@ -44,7 +44,7 @@ const ClientFloatingDecorations = () => {
           src="/images/pages/main/pie-chart-visi.svg"
           alt=""
           style={{ willChange: "transform" }}
-          className="hidden xl:block w-40 h-40 right-14 -top-4 absolute origin-top-left"
+          className="hidden lg:block w-40 h-40 right-14 -top-4 absolute origin-top-left"
         />
       </motion.div>
     </MotionConfig>

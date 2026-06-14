@@ -46,6 +46,8 @@ const InfiniteLogoScroll = ({
   const lastTimeRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const prefersReducedMotionRef = useRef(false);
+  const isVisibleRef = useRef(true);
+  const startRafRef = useRef<(() => void) | null>(null);
 
   const isDraggingRef = useRef(false);
   const pointerStartXRef = useRef(0);
@@ -115,6 +117,10 @@ const InfiniteLogoScroll = ({
 
   useEffect(() => {
     const tick = (time: number) => {
+      if (!isVisibleRef.current) {
+        rafRef.current = null;
+        return;
+      }
       if (lastTimeRef.current == null) lastTimeRef.current = time;
       const dtMs = time - lastTimeRef.current;
       lastTimeRef.current = time;
@@ -135,13 +141,39 @@ const InfiniteLogoScroll = ({
       rafRef.current = window.requestAnimationFrame(tick);
     };
 
-    rafRef.current = window.requestAnimationFrame(tick);
+    const start = () => {
+      if (rafRef.current != null) return;
+      lastTimeRef.current = null;
+      rafRef.current = window.requestAnimationFrame(tick);
+    };
+
+    startRafRef.current = start;
+    start();
+
     return () => {
       if (rafRef.current != null) window.cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
       lastTimeRef.current = null;
     };
   }, [durationSeconds]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = entries[0].isIntersecting;
+        if (entries[0].isIntersecting) {
+          startRafRef.current?.();
+        }
+      },
+      { rootMargin: "100px" },
+    );
+
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!draggable) return;
